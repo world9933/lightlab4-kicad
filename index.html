@@ -1,0 +1,959 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>KiCad 10 四层板入门 · 45 步实机跟练 | LightLab4</title><meta name="description" content="点开查看四个铜层，用 45 个步骤练习设置叠层、摆放元件、跨层布线、铺铜和 DRC。"><meta name="theme-color" content="#12333d"><link rel="icon" href="icon.svg">
+
+<style>
+
+*{box-sizing:border-box}body{margin:0;background:#f6f6f1;color:#162e35;font:15px/1.6 "Microsoft YaHei UI","PingFang SC",sans-serif}button,select{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0;padding:0}button:hover,a:hover{color:#007759}a{color:#006651;text-decoration:none}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #ee9031;outline-offset:2px}
+
+header,footer,.navtop,.title,.commands,.cap,.switch,.logo,.head,.notes{display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+header{height:65px;border-bottom:1px solid #d6dfda;background:#fffef9;padding:0 3%}.logo{font-size:17px;font-weight:750;letter-spacing:1px}.logo svg{width:33px}.logo small{font-size:13px;color:#5c726f;font-weight:500;letter-spacing:0;border-left:1px solid #cdd7d4;padding-left:13px}.commands button,.commands a{font-size:14px;padding:7px 12px;border-radius:7px;background:#e7f0eb;color:#125643}.commands .hot{background:#086451;color:white}
+
+main{margin:0 auto;max-width:1800px;display:grid;grid-template-columns:162px minmax(0,1fr);gap:2.1vw;padding:22px 3% 15px}nav{padding-right:14px;border-right:1px solid #d0dbd4;height:max-content;position:sticky;top:10px}.navtop{font-size:12px;color:#667976;margin:0 7px 12px}nav button{display:flex;align-items:center;gap:13px;width:100%;font-size:14px;padding:6px 10px;border-radius:6px;text-align:left;white-space:nowrap}nav button span{font:14px Consolas;color:#73837f}nav button.on,nav button.on span{background:#105b50;color:white}nav button:hover:not(.on){background:#e3ece6}nav button:nth-of-type(2),nav button:nth-of-type(6),nav button:nth-of-type(11),nav button:nth-of-type(14){margin-top:10px}nav a{display:block;font-size:12px;margin:12px 8px}.smallnav{display:none}article,.content,.visual,.text{min-width:0}.head{align-items:flex-end;margin:2px 0 18px}.kicker{font-size:14px;color:#006e5c;font-weight:600}.kicker b,.mono{font:700 14px/1.6 Consolas,monospace;letter-spacing:.3px}h1{font-size:clamp(23px,2vw,34px);line-height:1.34;margin:5px 0 0;letter-spacing:-.6px}h2{margin:0;font-size:20px}.content{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(345px,1fr);gap:2vw;align-items:start}.visual{border-radius:12px;overflow:hidden;background:#112a32;box-shadow:0 6px 16px #1733330c}
+
+#fig{display:grid;align-items:center;background:radial-gradient(circle at 43% 44%,#1c3a43,#0d252e);position:relative}#fig svg{width:100%;display:block}#fig svg text{user-select:none}.switch{background:#16363f;color:#e2edea;padding:9px 12px;gap:6px;justify-content:flex-start;flex-wrap:wrap;border-bottom:1px solid #365059}.switch button{font-size:13px;line-height:1.75;padding:4px 10px;border-radius:6px;color:#e4efed;background:#2b4952}.switch button.on,.switch button:hover{background:#f2f4e9;color:#12383a}.cap{padding:10px 14px;background:#16363f;color:#c6dedb;font-size:13px;min-height:48px;border-top:1px solid #365059}.cap button{border:1px solid #769994;padding:3px 12px;color:white;border-radius:6px;white-space:nowrap}.cap button:hover{background:#325761}.item{display:flex;align-items:flex-start;gap:11px;line-height:1.64;text-align:left;width:100%;padding:10px 9px 11px 7px;border:1px solid transparent;border-bottom-color:#d5dfda}.item:first-child{padding-top:7px}.item b{font-size:16px;font-weight:700;display:block;margin-bottom:3px;color:#163940}.item i{flex:none;width:24px;height:24px;border:1px solid #8ab3a4;border-radius:50%;color:#086650;font:700 15px/22px Consolas;text-align:center;margin-top:2px}.item span{color:#334c51}.item.inter:hover,.item.sel{background:#fffef7;border-radius:8px;border-color:#e1b875}.item.sel i,.item.inter:hover i{background:#ffcb60;color:#153137;border-color:#f0b73c}.item:not(.inter){cursor:auto}.result{background:#e0ede5;border-left:3px solid #158162;padding:12px 13px;color:#154f43;margin-top:14px;line-height:1.7;font-size:14px}.result strong{margin-right:10px}.support{margin-top:13px;color:#4b6263;font-size:14px;line-height:1.7}.support b{font-weight:700;color:#254f4a}.under{margin-top:13px;font-size:14px}.under:empty{display:none}
+
+kbd{display:inline-block;font:600 13px/19px Consolas,monospace;color:#163c42;border:1px solid #c2d0cc;border-bottom-width:2px;border-radius:5px;padding:0 5px;background:white;white-space:nowrap}.path{word-break:break-all;color:#0f5349;user-select:all;display:block;font:14px/1.55 Consolas,monospace;padding:8px 0}.mini{padding:5px 10px;border-radius:6px;border:1px solid #a6bcb4;color:#16594f;background:#fff}.call{font-size:13px;color:#596e6a;margin:10px 0}footer{border-top:1px solid #c8d6d2;margin-top:20px;padding:15px 0;color:#486562;font-size:13px}.navbtn{border-radius:8px;border:1px solid #b7c7c3;font-size:15px;padding:8px 16px}.next{background:#006452;color:white;border-color:#006452}.next:hover{color:white;background:#164d44}button:disabled{opacity:.35;pointer-events:none}
+
+dialog{background:#f8f9f5;padding:0;border:0;border-radius:12px;width:min(950px,94vw);max-height:94vh;color:#17383b}dialog::backdrop{background:#071c24b8}.title{padding:12px 18px}.close{border:1px solid #98a7a1;padding:4px 11px;border-radius:6px}#dialogbody{padding:0 18px 14px}#dialogbody svg{display:block;max-height:68vh;width:100%}#dialogbody .switch{border-radius:8px 8px 0 0}#dialogbody .zoomed{background:#102a32}#dialogbody p{font-size:15px;margin:10px 0}table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #ccd7d2;padding:5px;text-align:left}th{font-weight:500;color:#16614f}td{font-family:Consolas,"Microsoft YaHei UI",sans-serif}td:first-child{font-weight:700}.link{border-bottom:1px solid #529588;color:#036751}#fig .tappable{cursor:pointer;outline:none}#fig .tappable:hover .ref,#fig .tappable:focus .ref{fill:#ffce74}#fig .tappable:hover .sheet{stroke:#ffda73}
+
+@media(min-width:1530px){main{padding-top:36px}.item{font-size:16px;padding:15px 10px}.item b{font-size:18px}.result,.support{font-size:15px}.visual{max-width:875px}}
+
+@media(max-width:1230px){main{grid-template-columns:138px minmax(0,1fr);padding:18px 2% 12px;gap:20px}.content{grid-template-columns:minmax(0,1.5fr) minmax(315px,1fr);gap:16px}.item{font-size:14px;line-height:1.58;padding:8px 4px;gap:8px}.item b{font-size:15px}.support{font-size:13px}.cap{font-size:12px}.switch button{padding:3px 8px}.commands{gap:6px}.logo small{display:none}}
+
+@media(max-width:1040px){nav{display:none}main{display:block;padding:14px 2.5%}.smallnav{display:block;padding:5px 6px;max-width:100%;font-size:14px;background:#fff;border:1px solid #bbccc6;border-radius:7px}.head{align-items:center;margin-bottom:12px}.commands .aux{display:none}.content{grid-template-columns:minmax(0,1.26fr) minmax(305px,1fr)}}
+
+@media(max-width:795px){header{height:auto;min-height:56px;padding:10px 3%}.logo{font-size:15px;gap:6px}.logo svg{width:27px}.commands a,.commands button{font-size:13px;padding:6px 7px}.content{display:block}.visual{margin-bottom:10px}main{padding:12px 3% 5px}.head{display:grid;grid-template-columns:1fr auto;gap:6px}.head>div{display:contents}.kicker{grid-row:1;font-size:12px}.smallnav{grid-row:1;font-size:12px;max-width:130px;justify-self:end}h1{grid-row:2;grid-column:1/-1;font-size:23px;margin:4px 0}.item{font-size:15px}.item b{font-size:16px}.under{margin-bottom:10px}.switch{padding:7px;gap:5px}.switch button{font-size:12px}.cap{padding:9px}.cap button{padding:4px 6px}.navbtn{font-size:14px;padding:9px 11px}footer span{display:none}.support,.result{font-size:14px}.kicker b{display:none}#dialogbody{padding:0 8px 8px}.title h2{font-size:16px}}
+
+@media(max-width:430px){.logo span{font-size:0}.logo span:after{content:"四层板入门";font-size:14px}.commands button{font-size:12px;padding:6px}.kicker{font-size:11px}.commands{gap:4px}.smallnav{max-width:113px}header{gap:4px}td,th{font-size:12px}}
+
+
+
+body{padding-bottom:86px}.commands{gap:7px}.commands button,.commands a{white-space:nowrap}.commands .audit{background:#ffdc93;color:#4f3611;font-weight:700}
+
+#controls{display:grid;grid-template-columns:repeat(3,1fr);padding:8px;gap:6px}#controls button{font-size:14px;font-weight:600;padding:6px 1px}#controls .on{background:#ffdb89;color:#26393a}.item.sel{background:#fff7df;border-color:#c59342}.cap{font-size:14px;color:#f0f8ee;min-height:66px}.cap b{color:#ffda81}.cap button{min-height:33px}.call{margin-top:7px}.support summary,details summary{color:#116b5b;font-weight:600;cursor:pointer;margin:9px 0}#mobile{display:none}
+
+footer{position:fixed;bottom:0;left:0;right:0;z-index:4;background:#fcfdf8;padding:10px 4%;box-shadow:0 -4px 15px #1b352c08;margin:0}.navbtn{font-size:15px;min-width:145px}#foot{display:inline-block;font-size:14px}
+
+#fig{min-height:240px}#fig>svg{max-height:55vh}#dialogbody .load{background:#e6f0e8;padding:10px 16px;border-radius:6px}#dialogbody p{font-size:14px}.load input{max-width:100%}.load div:not(:empty){margin-top:14px;padding:8px 0;line-height:1.9}.current{background:#ffebc0}dialog{max-width:910px}.title{position:sticky;top:0;background:#f8f9f5;z-index:5}
+
+nav{position:sticky;top:10px;max-height:calc(100vh - 93px);overflow:auto;scrollbar-width:thin}#text{display:flex;flex-direction:column;gap:4px}.item{font-size:15px;line-height:1.65;padding:10px}.item b{font-size:16px}.item:first-child{padding-top:10px}#text .result{margin-top:6px}#text details{margin:0 0 0 3px}.call{color:#46645e}.navbtn:focus-visible{outline:2px solid #b26400}
+
+@media(min-width:1041px) and (max-height:825px){header{height:54px}main{padding-top:12px}.head{margin-bottom:11px}.item{font-size:14px;line-height:1.55;padding:7px 6px}.item b{font-size:15px}nav button{padding:5px 9px}.result{padding:9px}.cap{font-size:13px;min-height:48px}#fig>svg{max-height:50vh}}
+
+@media(max-width:1120px){.logo small{display:none}#controls button{font-size:13px}.item{font-size:14px;line-height:1.55;padding:8px 6px}.item b{font-size:15px}}
+
+@media(max-width:795px){#fig{min-height:0}#fig>svg{max-height:44vh}.item.sel{display:none}.item:not(.sel) span{font-size:0}.item:not(.sel) b{font-size:14px;margin:0}.item:not(.sel) kbd{display:none}#text .result{order:-1}.item.inter{align-items:center;padding:8px 6px}.item i{margin-top:0}#controls button{font-size:12px}#mobile{display:block;background:#fff4d4;padding:9px 12px;font-size:14px;color:#223936;border-left:3px solid #d79f35}#mobile b{display:block}#fig{order:2}.navbtn{min-width:0;font-size:13px;padding:8px 10px}#foot{font-size:12px}#foot .keyhint{display:none}.under .call{margin:5px 0;font-size:12px}.cap{min-height:0;font-size:13px;padding:9px}.commands{gap:5px}.commands button{font-size:12px;padding:6px}.logo span{font-size:0}.logo span:after{content:"四层板入门";font-size:14px}.commands .hot{font-size:0}.commands .hot:after{content:"看成品";font-size:12px}header{gap:3px}.support{font-size:14px}body{padding-bottom:72px}footer{padding:9px 3%}.visual{margin-bottom:6px}.head .kicker{font-size:11px}.head h1{font-size:21px}#under{margin:7px 0}#dialogbody td,#dialogbody th{font-size:12px}#dialogbody td:last-child{min-width:95px}}
+
+@media(max-width:385px){.logo svg{display:none}header{padding:8px 2%}.logo span:after{font-size:12px}.commands button{padding:6px 4px}#controls{padding:6px 3px;gap:3px}.navbtn{font-size:12px}#foot{font-size:11px}}
+
+
+
+ 
+
+.kind{display:inline-block;font-style:normal;font-size:13px;letter-spacing:.02em;font-weight:700;line-height:1.55;padding:1px 7px;border-radius:5px;margin-right:8px;vertical-align:2px;white-space:nowrap}
+
+.kind.a{color:#005641;background:#c6f0de}.kind.l{color:#194e82;background:#d9ebfc}.kind.c{color:#733d07;background:#fce5be}
+
+#views,.magnify{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:5px;padding:6px 12px;background:#0c2931;color:#c4e4e4;font-size:13px}
+
+#views div{display:flex;flex-wrap:wrap;gap:4px}#views button,.magnify button{color:#fff;border:1px solid #688890;border-radius:5px;font-size:14px;padding:3px 9px}
+
+#views button[aria-pressed=true],.magnify button[aria-pressed=true]{color:#0d3537;background:#ace7ce;border-color:#ace7ce;font-weight:700}
+
+.magnify{justify-content:flex-start}.magnify span{margin-left:auto}
+
+#dialogbody .scroll{overflow:auto;max-height:65vh}
+
+#dialogbody .scroll svg{max-height:none;height:auto;width:100%}
+
+#dialogbody .scroll div{margin:auto}#dialogbody .scroll svg svg{width:386px;height:181px}
+
+#fig>svg{max-height:58vh}.cap{font-size:14px}.item.sel{border-color:#26735d}.item b{line-height:1.55}.item span{line-height:1.62}
+
+@media(max-width:795px){#views{padding:5px 9px;font-size:12px}#views button{font-size:13px;padding:3px 7px}.kind{font-size:12px}.cap{font-size:13px}#fig>svg{max-height:55vh}}
+
+ 
+
+@media(min-width:796px){#fig>svg{max-height:clamp(295px,calc(100vh - 385px),660px)}.cap{line-height:1.55}#views{min-height:38px}#views button{padding:3px 7px}.visual{margin-bottom:8px}}
+
+#under .mini{margin-bottom:5px}#dialogbody .zoomed.scroll>div>svg{max-height:none}
+
+ 
+
+.shot.hideMarks .marks{display:none}
+
+#fig>svg.shot{background:#f7f7f7;overflow:hidden}
+
+#views .markToggle,.magnify .markToggle{border-color:#e9c678;background:#28444d;color:#ffe7ae;font-weight:600}
+
+#views .markToggle:hover,.magnify .markToggle:hover{background:#486368}
+
+#dialogbody .scroll svg.shot{background:#f6f7f7;overflow:hidden}
+
+#dialogbody .scroll:has(.shot){background:#f6f7f7}
+
+#views{font-size:13px;line-height:1.55}
+
+@media(max-width:520px){#views{font-size:12px}#views button{font-size:12px;padding:4px 7px}}
+
+ 
+:root{--sea:#0a6859;--ink:#113440;--line:#d6e2e1}body{background:#f6f9fa;font-size:16px;color:var(--ink)}header{background:white;border-color:var(--line)}.head{margin:0 0 12px;align-items:center}.kicker{font-size:14px;color:#42665f}.head h1{font-size:clamp(23px,2vw,31px)}.commands{gap:8px}.commands a,.commands button{font-size:14px;padding:7px 10px;white-space:nowrap}.commands .reading,.commands .bundle,.commands .aux{background:transparent;display:inline-flex;color:#0d594e}.commands a:hover{text-decoration:underline}.commands .bundle{background:#e4f1ed}.commands .hot{background:var(--ink)}
+#now{border:1px solid #bbd9d3;border-radius:10px;position:relative;padding:13px 18px 15px;background:white;margin-bottom:16px;overflow:hidden;box-shadow:0 2px 3px #0b3c4004}
+#now:after{content:"";position:absolute;left:0;bottom:0;width:var(--done);height:3px;background:#14917b}
+.prompt{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.count{font:600 14px Consolas,monospace;color:#416768}.prompt strong{font-size:19px;line-height:1.45;color:#0e3b40}.prompt .kind{margin:0;font-size:14px;border-radius:5px;line-height:1.4;padding:3px 9px}.move{margin-top:6px;line-height:1.7;font-size:16px;overflow-wrap:anywhere}.move a{font-weight:700;text-decoration:underline}.content{grid-template-columns:minmax(0,2.2fr) minmax(284px,1fr);gap:24px}.miniTitle{color:#536f77;font-size:14px;margin:0 0 6px;font-weight:600}.item.inter{font-size:16px;padding:13px 9px;align-items:center;line-height:1.54;border-bottom-color:#dce6e7}.item b{font-size:16px;margin:0}.item.inter.sel{background:#fff4d5;border-color:#e4bc67}.item i{margin-top:0}.result{font-size:15px;border-radius:0 6px 6px 0;padding:13px 14px}.result strong{display:block;margin-bottom:5px}.call,.under .call,.cap{font-size:14px}.support{font-size:15px}#controls button{font-size:14px}.navbtn{font-size:15px}#nav button{font-size:14px}#under{overflow-wrap:anywhere}.visual{border-radius:10px}#fig>svg{max-height:clamp(294px,calc(100vh - 490px),650px)}#fig{min-height:0}.content>div{min-width:0}.under table{table-layout:auto}.under td,.under th{padding:6px}footer{margin-top:10px}#foot{font-size:14px}body{padding-bottom:10px}
+@media(max-width:1220px){.content{gap:17px;grid-template-columns:minmax(0,2fr) minmax(255px,1fr)}.commands{gap:4px}.commands a,.commands button{padding:6px 8px}.item.inter{padding:10px 7px}.item b{font-size:15px}}
+@media(max-width:1040px){header{padding:0 2.5%}.commands .aux{display:none}.commands button,.commands a{font-size:14px}.head .kicker{font-size:13px}.head{margin-bottom:10px}.head h1{font-size:23px}.move{font-size:16px}#now{padding:10px 14px 13px}}
+@media(max-width:795px){body{padding-bottom:78px}.logo small,.logo svg,.commands .aux,.commands .bundle{display:none}.commands a.reading{padding:6px;font-size:13px}.commands{gap:5px;flex-wrap:wrap;justify-content:flex-end}.commands button{padding:6px;font-size:13px}header{padding:7px 3%;flex-wrap:wrap;min-height:50px;gap:4px}.head .kicker{font-size:12px}.head h1{font-size:21px;line-height:1.4;margin-top:3px}.head{grid-template-columns:minmax(0,1fr) auto;gap:4px}.smallnav{font-size:14px;max-width:130px}.prompt{gap:6px 9px}.prompt .kind{font-size:13px}.prompt strong{font-size:17px}.count{font-size:13px}.move{font-size:16px;line-height:1.65}.content{display:block}#now{padding:10px 11px 12px;margin:0 0 12px}#fig>svg{max-height:48vh}#controls button{font-size:13px;padding:4px 3px;min-height:35px}.under .call{font-size:14px}#text .result{order:initial}#text .item.inter{display:flex}#text .miniTitle{margin:7px 0 4px;font-size:14px}.cap{font-size:14px}.navbtn{font-size:14px;max-width:60vw}.under td,.under th{font-size:13px;padding:5px 3px}.under{overflow:auto}.support{font-size:15px}footer{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#fff;padding:10px 3% calc(10px + env(safe-area-inset-bottom))}.commands .hot{font-size:0}.commands .hot:after{font-size:13px}.title h2{line-height:1.4}.close{white-space:nowrap}}
+@media(max-width:525px){.prompt strong{width:100%}#controls{gap:4px}#controls button{font-size:13px;flex:1 1 auto}.head .kicker{overflow-wrap:anywhere}.commands .reading{display:none}.logo{letter-spacing:0}.logo span:after{font-size:14px}.commands button{font-size:13px;padding:6px 5px}.commands .hot{font-size:0}.commands .hot:after{font-size:13px}.under table{min-width:320px}}
+@media(max-width:370px){.commands{gap:3px}.commands button{font-size:12px}.commands .hot{font-size:0}.commands .hot:after{font-size:12px}.logo span:after{font-size:13px}.head h1{font-size:20px}.smallnav{max-width:118px}}
+
+body{padding-bottom:86px}footer{background:#fff}#nav{max-height:calc(100vh - 98px)}#fig .tappable{cursor:pointer}.commands a.bundle{display:inline-flex}@media(max-width:795px){.commands a.bundle{display:none}.commands a.reading{display:inline-flex;font-size:13px}.commands{gap:4px}}@media(max-width:475px){header{flex-wrap:nowrap}.commands a.reading{display:none}.commands{gap:4px}.logo{white-space:nowrap}}
+#fig[data-state=loading]>svg,#fig[data-state=error]>svg{visibility:hidden}#fig[data-state=loading]:after{content:"正在加载对照图…";position:absolute;inset:0;display:grid;place-items:center;color:white;font-size:16px}.failedImg{position:absolute;inset:0;color:#ffda81;font-size:16px}.phoneLinks{display:none}@media(max-width:795px){.phoneLinks{display:flex;justify-content:center;gap:22px;padding:9px;margin:0 0 10px;background:#e4f1ed;border-radius:8px}.phoneLinks a{font-size:14px;font-weight:600}}</style></head><body>
+
+<header><div class="logo"><svg viewBox="0 0 34 34"><rect width="34" height="34" rx="8" fill="#105b50"/><path d="M6 12l11-6 11 6-11 6Z M6 17l11 6 11-6 M6 22l11 6 11-6" stroke="#f9f5d7" fill="none" stroke-width="1.7" stroke-linejoin="round"/></svg><span>KiCad 四层板入门</span><small>LightLab4　/　KiCad 10</small></div><div class="commands"><a class="reading" href="guide.html">图文版</a><a class="bundle" href="LightLab4-KiCad10.zip" download>练习包</a><a class="aux" href="schematic.pdf" target="_blank" rel="noopener">原理图</a><button class="audit" onclick="standards()">怎么验收</button><button onclick="help()">找不到按钮</button><button class="hot" onclick="layers()">逐层看成品</button></div></header>
+
+<main><nav id="nav"></nav><article><div class="head"><div><div class="kicker" id="kicker"></div><h1 id="h1"></h1></div><select id="sections" class="smallnav" aria-label="切换步骤"></select></div>
+
+<section id="now" aria-live="polite"></section><div class="content"><div><section class="visual"><div class="switch" aria-label="本页操作" id="controls"></div><div id="views"></div><div id="fig"></div><div class="cap"><span id="cap"></span><button onclick="enlarge()">放大对照</button></div></section><div class="under" id="under"></div><div class="phoneLinks"><a href="guide.html">图文版</a><a href="LightLab4-KiCad10.zip" download>练习包</a><a href="schematic.pdf" target="_blank" rel="noopener">原理图</a></div></div><div class="text" id="text"></div></div>
+
+<footer><button class="navbtn" id="prev">上一页</button><span aria-live="polite" id="foot"></span><button class="navbtn next" id="next"></button></footer></article></main>
+
+<dialog id="modal"><div class="title"><h2 id="modalname"></h2><button class="close" onclick="$('modal').close()">关闭 ×</button></div><div id="dialogbody"></div></dialog>
+
+<script>
+
+const plots={"start": "fig-d746a46477499764.svg", "place": "fig-655f2aaf67a5ad67.svg", "71": "fig-fbcf543d0031cffe.svg", "72": "fig-87a22de0ab1ff834.svg", "80": "fig-792d1559911a9fc7.svg", "81": "fig-b76c02d81a5bdf03.svg", "82": "fig-7aa01faf1f23bc26.svg", "90": "fig-e01eeb6e5d170e18.svg", "91": "fig-9fd1a4425fb243e1.svg", "92": "fig-16bc8b6bedc52541.svg", "err": "fig-7f6dcdbb062951f2.svg"};
+
+const steps=[["先看四层", "从排针出发，找出电源和地", "42 × 28 mm · 双路光照采集板", "", [["点一下绿色地层", "点图中的绿色地层，找左侧排针 J1 的第 4 孔。再点弹窗上方的 L3，看看哪一孔接到了橙色电源层。", "整板", "红色顶层和蓝色底层之间夹着两层铜。接地看绿色，找 3.3 V 供电看橙色。"], ["找接地的孔", "图中显示 In1.Cu。看左边竖排 4 孔，最下方是 J1 第 4 脚，接 GND。", "地层", "J1 最下方的圆孔有短铜条接到绿色铜面。"], ["找供电的孔", "看 In2.Cu 上的三个黄圈。左边排针的方形焊盘和右边两只光敏电阻的右孔都接 +3V3。", "电源层", "供电接 J1 最上方的 1 脚，接地用最下方的 4 脚。"]], "能指出 F.Cu、In1.Cu、In2.Cu、B.Cu 四层。地在第二层，电源在第三层。", "点右上「逐层看成品」来回比较两张内层图。本课用四层练习换层和铺铜。"], ["打开练习", "打开自己的 LightLab4 板图", "文件资源管理器 → KiCad 工程管理器 → PCB 编辑器", "", [["先打开工程", "在 KiCad 里跟画时，下载并解压练习包。复制一份 00-SetLayers，进入副本里的 LightLab4，双击 LightLab4.kicad_pro。已有进度就继续用自己的副本。", "选目录", "左侧 ① 是工程，② 是板图。下一步在工程树中打开板图。"], ["打开板图", "在上一步左边的工程树双击 ② LightLab4.kicad_pcb。等新窗口出现，核对左上标题。", "认窗口", "标题里有「LightLab4」和「PCB 编辑器」。图中板子已布局，练习进度不同很正常。"], ["找齐板框和元件", "鼠标移回画布，按 [Ctrl+Home] 显示所有对象。向前滚动滚轮放大，按住中键拖动画布。", "找元件", "原版 00 和 01 左侧 ① 是板框，右侧 ② 是七个封装。若之前已经移动过，保留自己的进度。"]], "看到左边的板框和右边的 7 个封装就可以继续。若已摆过元件，以自己的进度为准。", "要从 .kicad_pro 启动。同名 .kicad_sch 是原理图。直接从资源管理器打开 .kicad_pcb 时，第 13 页可能缺少一致性检查选项。"], ["找设置", "打开「电路板配置」", "仅 00 需要改层 · 已有四层可跳到 04 页", "", [["点左上「文件」", "看 PCB 编辑器左上角，点击「编辑」左边的「文件」。", "文件", "展开的菜单里有「保存」「制造输出」「页面设置」。"], ["点「电路板配置…」", "沿菜单向下，在「制造输出」下方、「页面设置」上方点带绿色电路板图标的那一行。", "找配置", "出现标题为「电路板配置」的弹窗。"], ["展开「电路板叠层」", "看弹窗最左上角。若小三角指向右边，点它展开。已经看见「物理叠层」时就停在这里。", "左侧目录", "左边依次能看到「板层编辑器」「物理叠层」。"]], "看见左栏的「物理叠层」就对了。先别改右侧的「信号」下拉框。", "也能直接点第一排大图标中保存软盘右边的绿色齿轮。两种开法选一种。"], ["改成四层", "把铜层从 2 改成 4", "仅两层板需要操作 · 已有四层直接跳到 04", "", [["点「物理叠层」", "在左边「电路板叠层」下面，点「板层编辑器」的下一行「物理叠层」。", "选页面", "右侧顶部出现「铜层」下拉框。原版 00 此时显示 2。"], ["把「铜层」设为 4", "在右上方表格的左上角，点「铜层」右边的小箭头，选 4。若总厚度明显偏离 1.6 mm，点下方「调整电介质厚度」，目标填 1.6 mm。", "选 4", "表中有 F.Cu、In1.Cu、In2.Cu、B.Cu。只照框里的层数，材料参数不用照抄。"], ["点右下角「确定」", "点「确定」回到画布，按 [Ctrl+S]。看最右边「外观」面板最上方的层名。", "确认", "两个内层已经出现在 F.Cu 和 B.Cu 中间。"]], "右栏有 4 行以 .Cu 结尾的铜层。此时没有内层铜面很正常，第 10～12 页才开始铺铜。", "「信号」只标记层用途。把它改成「电源」不会自动接上 +3V3。"], ["切换图层", "设好单位、栅格和当前层", "外观 → 层 · 先认清眼睛和层名", "", [["设成毫米和 0.5 mm 栅格", "看画布左侧竖栏上方第 4 个按钮，确认是 mm。再看窗口上方第二排，当前层右边的栅格下拉框选 0.5000 mm。", "单位栅格", "按钮显示 mm，栅格框显示 0.5000 mm。"], ["点 In1.Cu 文字", "在最右边「外观」下面点「层」。点绿色方块右边的 In1.Cu 文字。别点眼睛，它只控制是否显示。", "试切内层", "右侧小箭头到 In1.Cu，上方当前层框也显示 In1.Cu。"], ["回到顶层 F.Cu", "按 [Esc] 退出工具，点右栏第一行 F.Cu。也可以把鼠标放回画布按 [PgUp]。", "回顶层", "小箭头回到第一行。顶栏显示 F.Cu，准备摆元件。"]], "当前是 F.Cu，单位 mm，栅格 0.5 mm。下面填坐标用绝对位置 X、Y。", "右栏不见了，点顶部「视图 → 面板 → 外观」。左栏不见了，在同一个子菜单勾「属性」。"], ["摆放元件", "把竖排四孔的 J1 放在左边", "左侧属性 → 基础属性 · 单位 mm", "", [["把 J1 移进板框", "按 [Ctrl+Home]。在板框外最右边找红框内的竖排四孔。鼠标指向外框按 [M]，移到板内靠左处，单击放下，按 [Esc]。", "找到 J1", "四个孔一起移动，方形焊盘在最上面。"], ["单击 J1 外框", "点 ① 外框的直线，避开文字和孔。如果弹出列表，选「封装 J1」。看左栏 ② 顶部和 ③「位号」。", "选中封装", "左边写「封装」，位号 J1。看到「焊盘」就按 Esc 重选。"], ["在左栏填 X、Y、方向", "在左栏「位置 X」填 104，「位置 Y」填 110.19，「方向」填 0°。每填一项按 [Enter]。按 [Ctrl+S]。", "填坐标", "J1 第 1 脚中心在 (104, 110.19)，下面三个孔沿竖直方向排列。"]], "J1 最上面方形焊盘是 3V3，往下依次是 A、B、GND。左边四孔全部位于框内。", "位置以 J1 第 1 脚为准。改动了单个焊盘就先 Ctrl+Z，别靠转动其他焊盘来补。"], ["排成两行", "摆好剩余 6 个元件", "先点封装外框，再在左侧属性栏输入坐标", "", [["放 R1 和 R2", "框外找两个双孔封装。点 R1 外框，确认左栏写「封装」。依次填 X 133、Y 107、方向 0°。再选 R2，填 X 133、Y 119、方向 0°。", "右边两只", "R1 在右上，R2 在右下。两只都是左脚信号、右脚供电。"], ["放上排 C1 和 R3", "单击 C1 外框，确认左栏顶部写「封装」。填 X 118、Y 108、方向 −90°。R3 填 X 124、Y 108、方向 −90°。", "上排", "两只元件的 1 脚都朝上，2 脚都朝下。"], ["放下排 C2 和 R4", "C2 填 X 118、Y 120，R4 填 X 124、Y 120。两只方向都填 −90°。按 [Esc] 再按 [Ctrl+S]。", "下排", "每只贴片的两块焊盘都横向放置，上下并排，长边平行。"]], "7 个封装都在框内，四只贴片各有两块同方向的焊盘。还没走线，未连 12 处。", "方向栏输入 -90。若只有一块焊盘转了，按 Ctrl+Z，重新选「封装」。下方有完整坐标表。"], ["顶层走线", "从 J1 第二孔连到上排三个点", "F.Cu · /LIGHT_A · 未连 12 → 9", "", [["选 F.Cu 和网络类宽度", "看顶部第二排。先在图中 ① 框选 F.Cu，再在最左边 ② 框选「使用网络类宽度」。两处和图一样就可以，其他框不用改。", "设线宽", "当前层 F.Cu。A 路使用 0.25 mm，工具栏可以只显示「使用网络类宽度」。"], ["从 J1 第 2 孔走到 C1 上端", "从上往下数，方形是第 1 孔。鼠标停在第 2 孔中心按 [X]，向右再斜向右上，单击 C1 上焊盘结束。", "第一段", "红线接到 C1 上端。灰色细飞线不算铜线。"], ["接到 R3 上端和 R1 左孔", "在 C1 上端按 [X]，点 R3 上端。再在 R3 上端按 [X]，点 R1 左孔。按 [Esc] 两次，按 [Ctrl+S]。", "接完上排", "J1.2、C1.1、R3.1、R1.1 由一条顶层红线连通。"]], "未连 9 处，过孔 0 个。/LIGHT_A 不应再有未连项。拐角不必照抄。", "没有自动吸附就按 Esc，点焊盘查看网络。四处都应写 /LIGHT_A。点错了可按 Ctrl+Z。"], ["底层换层", "B 路先走底层，再用过孔回顶层", "B.Cu → F.Cu · /LIGHT_B · 未连 9 → 6", "", [["切到底层，从 J1 第 3 孔起线", "按 [Esc] 退出上一根线。右侧点第 4 行 B.Cu，顶部「过孔」选「使用网络类尺寸」。指向 J1 第 3 孔按 [X]，沿蓝线走到 C2 左边，先别点。", "蓝线起步", "起线时顶栏为 B.Cu。蓝线跟着鼠标，先停在 C2 上焊盘左边约 2 mm。"], ["布线中按 PgUp，单击落孔", "保持蓝线跟着鼠标。到 (116, 119) 附近按一次 [PgUp]，再单击放下过孔。不要先按 Esc，也不要再按 V。", "放换层孔", "蓝线末端出现一个小过孔，后续走线变红。此时还没接到 C2，继续下一步。"], ["红线接完下排三个点", "继续移到 C2 上焊盘并单击。再从 C2 上端按 [X] 到 R4 上端，最后从 R4 上端按 [X] 到 R2 左孔。按 [Esc]，保存。", "顶层接完", "C2 和 R4 上焊盘接的是红线，只有过孔左边是蓝线。"]], "未连 6 处，过孔 1 个。点这个孔，网络应为 /LIGHT_B。若蓝线一路画到 R2，C2 和 R4 的贴片焊盘就没接上。", "如果整条线都是蓝色，先撤销错误线段。回到第 2 步，在走线过程中换层。右上角「怎么验收」可看错例。"], ["接地过孔", "先横着连两排地，再分别打孔", "F.Cu · GND · 未连 6 → 4", "", [["连接每排的两个下焊盘", "按 [PgUp] 回顶层。在 R3 下端按 [X]，点 C1 下端。再从 R4 下端按 [X]，点 C2 下端。保留网络类宽度和过孔尺寸。", "两条短线", "两排下端各有一条水平红线，线宽 0.30 mm。别漏掉右边的 R3 和 R4。"], ["从 C1 下端引出地孔", "鼠标放在 C1 下焊盘中心按 [X]，向左再向左上，移到 (116, 108) 附近。按 [V] 后双击放孔并结束。", "上排地孔", "上排新增 1 个地孔，外径 0.80 mm，孔径 0.40 mm。无需把线继续拉到底层。"], ["从 C2 下端引出地孔", "按 [Esc] 再按 [PgUp]。从 C2 下端按 [X]，移到 (116, 120) 附近，按 [V] 后双击。按 [Esc]，再按 [Ctrl+S]。", "下排地孔", "下排左边有两个独立的孔，上小下大。上孔是 B 路，下孔是地。"]], "未连 4 处，地孔 2 个，信号孔 1 个。铺地前允许这两个地孔暂时提示只接了一层。", "如果只有两个地孔，回 08 页找 B 路换层孔。若地孔齐了却多出未连，先看 R3、R4 下端的水平短线。"], ["内层选地", "在第二层新建 GND 填充区", "In1.Cu · 只勾一个铜层", "", [["选 In1.Cu，再启动填充区", "按 [Esc] 两次。右侧点 In1.Cu。点画布右侧竖栏橙色圆环下的蓝色实心按钮。若还没弹窗，就在板框左上角 (100, 100) 单击。", "工具位置", "出现「覆铜区属性」。若弹窗已先出现，先填属性，确定后再点左上角。"], ["左侧只勾 In1.Cu，右边选 GND", "左侧 ① 只勾 In1.Cu。右侧找到第二行 ②「网络名称」，点最右端 ③ 下拉箭头，选 GND。上一行可留空。", "层和网络", "网络名称明确显示 GND，「无网络」提示消失。"], ["按图填 4 个数，点确定", "在「间距与焊盘连接」里，① 电气间隙填 0.25，最小宽度填 0.20。② 焊盘连接选「缓释热焊盘 (花焊盘)」。③ 间隙填 0.30，散热引线宽度填 0.35 mm。④ 点确定。", "照图填值", "回到画布，工具还在绘制中。保持这个状态，去下一页继续。"]], "只勾 In1.Cu，网络名称是 GND。此时还没填铜，不用检查未连数量。", "如果按 E 弹出「矩形属性」，按 Esc 两次，选 In1.Cu 后按 H 直到只显示这一层，再对准边线按 E。画新区域时，左上角已经是起点就不要重复单击。第 11 页直接从右上角继续。"], ["画框填铜", "沿板边闭合，再按 B 填铜", "In1.Cu · GND · 未连 4 → 2", "", [["沿四角闭合一次", "从左上角开始，依次点右上、右下、左下，最后点回左上角。左上角若已选过，直接去右上角。闭合后别再加点。", "画边界", "轮廓只有四个角，左上角没有多出的小尖角。"], ["退出工具，按字母 B", "按 [Esc] 两次，把鼠标放回画布按 [B]。填完按 [Ctrl+S]。若只看见轮廓，点画布左边竖栏中间的蓝色实心图标。", "显示铜面", "In1.Cu 的板框内出现一大片铜。若为空，先检查有没有选 GND。"], ["放大检查 J1 最下面的孔", "在右边点 In1.Cu。鼠标回画布，按 [H] 循环到只显示当前层。放大 J1 第 4 脚，再看两个地孔，检查后按 H 回正常显示。", "检查接点", "J1 最下孔有短铜条接入铜面。两个地孔接地，B 路小孔周围有空隙。"]], "未连 2 处，都属于 +3V3。两个地孔的单层告警均已消失。", "仍有 GND 未连时，指向填充区边线按 E，检查层和网络。再核对第 09 页的两条水平线。"], ["内层电源", "另画一块电源区，接 +3V3", "In2.Cu · +3V3 · 未连 2 → 0", "", [["点 In2.Cu，新建另一区域", "按 [Esc]。右边点橙色色块旁的 In2.Cu。点右侧蓝色填充区工具。若还没弹窗，单击板框左上角。第 2 层的 GND 区域保留。", "新建电源区", "当前层是 In2.Cu。新弹窗用于第二块区域，不要编辑原 GND 区域。"], ["只勾 In2.Cu，选 +3V3", "① 左边只勾第 3 行 In2.Cu。② 右上第二行网络名称选 +3V3。③ 依照图中数值填写。④ 点「确定」。从左上角沿框顺时针点一圈，回到起点。按 [Esc]、[B]、[Ctrl+S]。", "照图选电源", "第 2 层与第 3 层各有一个独立填充区。不能同时勾两层。"], ["检查供电的三个孔", "点 In2.Cu，按 [H] 单独看。放大 J1 最上面的方焊盘，再看右侧 R1、R2 各自的右孔。完成后按 H 回正常显示。", "检查接点", "三个供电焊盘都有短铜条连入电源面，J1 最下孔在这层有避空。"]], "未连 0 处。两个填充区分别为 In1.Cu 接 GND、In2.Cu 接 +3V3，不能有无网络区域。", "若出现孤立铜，在 In2.Cu 指向区域边线按 E，选无网络的填充区。只留 In2.Cu，网络选 +3V3，再按 B。别再叠加第三块。"], ["运行检查", "用三项结果判断是否布通", "顶部「检查」→「设计规则检查」", "", [["重铺、保存、打开检查", "按 [Esc]，鼠标放回画布，按 [B] 等待结束，再按 [Ctrl+S]。点顶部「布线」和「工具」之间的「检查」，选「设计规则检查」。", "打开 DRC", "弹出 DRC 窗口，准备检查刚保存的板图。"], ["勾选两项，再运行 DRC", "看顶部 ①「在执行 DRC 之前重新填充所有覆铜区」和 ②「检查 PCB 和原理图是否一致」，两项都勾选。点下方 ③「运行 DRC」。", "运行选项", "查看新结果里的违规项、未连接和原理图差异。双击具体问题可以定位。"], ["逐项核对数字", "对照顶部 ① 违规、② 未连接项目、③ 原理图一致性。三项都应为 0。再看 ④ 忽略的测试，核对未检查的内容。", "目标数字", "参考板前三项为 0。另有 5 项未执行，点「忽略的测试」看清单。"]], "规则违规 0（含警告），未连接 0，原理图差异 0。点下方「选择我的 DRC 报告」可以核对自己的报告。", "如果报告是旧的，重新保存并运行 DRC。不要忽略规则来消除提示。"], ["最后复核", "核对外观、方向和四个铜层", "视图 → 3D 查看器", "", [["打开 3D 查看器", "点顶部从左数第 3 个「视图」，在「面板」下方点「3D 查看器」。也可以直接按 [Alt+3]。", "3D 入口", "看到装配后的模型。拖动模型可以翻面。"], ["核对 J1 和两只光敏电阻", "先看正面。J1 在左，3V3 在上，GND 在下。两只光敏电阻在右侧。翻到背面确认孔位，再关掉 3D 窗口。", "看正面", "元件朝向正确，位号清楚，丝印没有压在焊盘上。"], ["回到 PCB 逐层核对", "在 PCB 右栏点 F.Cu，鼠标回到画布，按 [H] 直到只显示当前层。逐层对照右上角的成品图。检查完按 [H] 循环回正常显示。", "四层对照", "顶面有 A 路、B 路后半段和地线，背面只有 B 路前段。两内层分开接地和供电。"]], "确认 7 个封装、3 个过孔、2 个内层覆铜区。违规、未连接、原理图差异各为 0。练习板仅做过软件检查，未做实物验证。", "练习工程已有板框和原理图，不用按 F8。制作实物前还要核对器件、材料和工艺。文件输出入口见下方。"]],src={"front": [2300, 1550, "fig-ffb2b77b2888077f.png"], "back": [2300, 1550, "fig-7f7d213e9e383ea4.png"], "tilt": [2300, 1550, "fig-376d95c90e5b0cc2.png"], "angle": [2300, 1550, "fig-bbf566daed8a793c.png"], "placed": [2300, 1550, "fig-62735c17026f5201.png"]}
+
+,copper=["fig-a15b4468b5a6f561.svg", "fig-68ec31f1731d43d1.svg", "fig-ae5d5fbbdbcf3de9.svg", "fig-efb708cdddb39b30.svg"],geo={"parts": {"C2": {"ref": "C2", "value": "100n", "at": [118.0, 120.0], "angle": -90.0, "pins": [{"num": 1, "net": "/LIGHT_B", "at": [118.0, 119.05], "size": [1.0, 1.45], "drill": [0.0, 0.0]}, {"num": 2, "net": "GND", "at": [118.0, 120.95], "size": [1.0, 1.45], "drill": [0.0, 0.0]}]}, "R1": {"ref": "R1", "value": "LDR", "at": [133.0, 107.0], "angle": 0.0, "pins": [{"num": 1, "net": "/LIGHT_A", "at": [133.0, 107.0], "size": [1.6, 1.6], "drill": [0.8, 0.8]}, {"num": 2, "net": "+3V3", "at": [136.0, 107.0], "size": [1.6, 1.6], "drill": [0.8, 0.8]}]}, "J1": {"ref": "J1", "value": "SENSE", "at": [104.0, 110.19], "angle": 0.0, "pins": [{"num": 1, "net": "+3V3", "at": [104.0, 110.19], "size": [1.7, 1.7], "drill": [1.0, 1.0]}, {"num": 2, "net": "/LIGHT_A", "at": [104.0, 112.73], "size": [1.7, 1.7], "drill": [1.0, 1.0]}, {"num": 3, "net": "/LIGHT_B", "at": [104.0, 115.27], "size": [1.7, 1.7], "drill": [1.0, 1.0]}, {"num": 4, "net": "GND", "at": [104.0, 117.81], "size": [1.7, 1.7], "drill": [1.0, 1.0]}]}, "R4": {"ref": "R4", "value": "10k", "at": [124.0, 120.0], "angle": -90.0, "pins": [{"num": 1, "net": "/LIGHT_B", "at": [124.0, 119.0875], "size": [1.025, 1.4], "drill": [0.0, 0.0]}, {"num": 2, "net": "GND", "at": [124.0, 120.9125], "size": [1.025, 1.4], "drill": [0.0, 0.0]}]}, "C1": {"ref": "C1", "value": "100n", "at": [118.0, 108.0], "angle": -90.0, "pins": [{"num": 1, "net": "/LIGHT_A", "at": [118.0, 107.05], "size": [1.0, 1.45], "drill": [0.0, 0.0]}, {"num": 2, "net": "GND", "at": [118.0, 108.95], "size": [1.0, 1.45], "drill": [0.0, 0.0]}]}, "R3": {"ref": "R3", "value": "10k", "at": [124.0, 108.0], "angle": -90.0, "pins": [{"num": 1, "net": "/LIGHT_A", "at": [124.0, 107.0875], "size": [1.025, 1.4], "drill": [0.0, 0.0]}, {"num": 2, "net": "GND", "at": [124.0, 108.9125], "size": [1.025, 1.4], "drill": [0.0, 0.0]}]}, "R2": {"ref": "R2", "value": "LDR", "at": [133.0, 119.0], "angle": 0.0, "pins": [{"num": 1, "net": "/LIGHT_B", "at": [133.0, 119.0], "size": [1.6, 1.6], "drill": [0.8, 0.8]}, {"num": 2, "net": "+3V3", "at": [136.0, 119.0], "size": [1.6, 1.6], "drill": [0.8, 0.8]}]}}, "tracks": [{"net": "/LIGHT_B", "layer": "F.Cu", "a": [124.0, 119.0], "b": [133.0, 119.0], "width": 0.25}, {"net": "/LIGHT_B", "layer": "F.Cu", "a": [116.0, 119.0], "b": [118.0, 119.0], "width": 0.25}, {"net": "/LIGHT_B", "layer": "F.Cu", "a": [118.0, 119.0], "b": [124.0, 119.0], "width": 0.25}, {"net": "/LIGHT_B", "layer": "via", "at": [116.0, 119.0], "width": 0.6}, {"net": "/LIGHT_B", "layer": "B.Cu", "a": [112.27, 115.27], "b": [116.0, 119.0], "width": 0.25}, {"net": "/LIGHT_B", "layer": "B.Cu", "a": [104.0, 115.27], "b": [112.27, 115.27], "width": 0.25}, {"net": "GND", "layer": "F.Cu", "a": [118.0, 121.0], "b": [124.0, 121.0], "width": 0.3}, {"net": "GND", "layer": "F.Cu", "a": [116.0, 120.0], "b": [117.0, 121.0], "width": 0.3}, {"net": "GND", "layer": "F.Cu", "a": [118.0, 109.0], "b": [124.0, 109.0], "width": 0.3}, {"net": "GND", "layer": "F.Cu", "a": [116.0, 108.0], "b": [117.0, 109.0], "width": 0.3}, {"net": "GND", "layer": "F.Cu", "a": [117.0, 109.0], "b": [118.0, 109.0], "width": 0.3}, {"net": "GND", "layer": "F.Cu", "a": [117.0, 121.0], "b": [118.0, 121.0], "width": 0.3}, {"net": "GND", "layer": "via", "at": [116.0, 120.0], "width": 0.8}, {"net": "GND", "layer": "via", "at": [116.0, 108.0], "width": 0.8}, {"net": "/LIGHT_A", "layer": "F.Cu", "a": [114.0, 107.0], "b": [118.0, 107.0], "width": 0.25}, {"net": "/LIGHT_A", "layer": "F.Cu", "a": [104.0, 112.73], "b": [108.27, 112.73], "width": 0.25}, {"net": "/LIGHT_A", "layer": "F.Cu", "a": [108.27, 112.73], "b": [114.0, 107.0], "width": 0.25}, {"net": "/LIGHT_A", "layer": "F.Cu", "a": [124.0, 107.0], "b": [133.0, 107.0], "width": 0.25}, {"net": "/LIGHT_A", "layer": "F.Cu", "a": [118.0, 107.0], "b": [124.0, 107.0], "width": 0.25}]},initial={"parts": {"C2": {"ref": "C2", "value": "100n", "at": [166.0, 119.0], "angle": 0.0, "pins": [{"num": 1, "net": "/LIGHT_B", "at": [165.05, 119.0], "size": [1.0, 1.45], "drill": [0.0, 0.0]}, {"num": 2, "net": "GND", "at": [166.95, 119.0], "size": [1.0, 1.45], "drill": [0.0, 0.0]}]}, "R1": {"ref": "R1", "value": "LDR", "at": [148.0, 107.0], "angle": 0.0, "pins": [{"num": 1, "net": "/LIGHT_A", "at": [148.0, 107.0], "size": [1.6, 1.6], "drill": [0.8, 0.8]}, {"num": 2, "net": "+3V3", "at": [151.0, 107.0], "size": [1.6, 1.6], "drill": [0.8, 0.8]}]}, "J1": {"ref": "J1", "value": "SENSE", "at": [173.0, 110.19], "angle": 0.0, "pins": [{"num": 1, "net": "+3V3", "at": [173.0, 110.19], "size": [1.7, 1.7], "drill": [1.0, 1.0]}, {"num": 2, "net": "/LIGHT_A", "at": [173.0, 112.73], "size": [1.7, 1.7], "drill": [1.0, 1.0]}, {"num": 3, "net": "/LIGHT_B", "at": [173.0, 115.27], "size": [1.7, 1.7], "drill": [1.0, 1.0]}, {"num": 4, "net": "GND", "at": [173.0, 117.81], "size": [1.7, 1.7], "drill": [1.0, 1.0]}]}, "R4": {"ref": "R4", "value": "10k", "at": [159.0, 119.0], "angle": 0.0, "pins": [{"num": 1, "net": "/LIGHT_B", "at": [158.0875, 119.0], "size": [1.025, 1.4], "drill": [0.0, 0.0]}, {"num": 2, "net": "GND", "at": [159.9125, 119.0], "size": [1.025, 1.4], "drill": [0.0, 0.0]}]}, "C1": {"ref": "C1", "value": "100n", "at": [166.0, 107.0], "angle": 0.0, "pins": [{"num": 1, "net": "/LIGHT_A", "at": [165.05, 107.0], "size": [1.0, 1.45], "drill": [0.0, 0.0]}, {"num": 2, "net": "GND", "at": [166.95, 107.0], "size": [1.0, 1.45], "drill": [0.0, 0.0]}]}, "R3": {"ref": "R3", "value": "10k", "at": [159.0, 107.0], "angle": 0.0, "pins": [{"num": 1, "net": "/LIGHT_A", "at": [158.0875, 107.0], "size": [1.025, 1.4], "drill": [0.0, 0.0]}, {"num": 2, "net": "GND", "at": [159.9125, 107.0], "size": [1.025, 1.4], "drill": [0.0, 0.0]}]}, "R2": {"ref": "R2", "value": "LDR", "at": [148.0, 119.0], "angle": 0.0, "pins": [{"num": 1, "net": "/LIGHT_B", "at": [148.0, 119.0], "size": [1.6, 1.6], "drill": [0.8, 0.8]}, {"num": 2, "net": "+3V3", "at": [151.0, 119.0], "size": [1.6, 1.6], "drill": [0.8, 0.8]}]}}};
+
+const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,'0'),key=s=>s.replace(/\[([^\]]+)\]/g,'<kbd>$1</kbd>');
+
+const ls=['F.Cu','In1.Cu','In2.Cu','B.Cu'],cs=['#ff8680','#92dc9c','#ffb858','#75b8ff'],labels=['顶层信号','内层地 · GND','内层电源 · +3V3','底层信号'];
+
+const details=['顶面能看见 A 路走线、B 路回到顶面的部分，以及两排到地孔的短线。','看左边最下面的 J1.4 和中间两个地孔。它们与绿色铜面相连。其他网络的孔旁边留有绝缘空隙。','看左边最上面的方孔 J1.1，再看右边两排的右孔 R1.2 和 R2.2。这三个供电孔通过橙色平面连在一起。','从左边第三孔 J1.3 走到中间偏下的小孔，这一段在背面。四层图都按从正面往下看的方向显示。'];
+
+let page=0,mode=0,choice=-1;
+
+const rect=(x,y,w,h,fill,stroke='none',r=0,sw=1)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="'+stroke+'" rx="'+r+'" stroke-width="'+sw+'"/>',
+
+circle=(x,y,r,fill,stroke='none',sw=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>',
+
+txt=(x,y,t,size=16,col='#ebf4ea',side='middle',weight=500)=>'<text x="'+x+'" y="'+y+'" fill="'+col+'" font-weight="'+weight+'" font-size="'+size+'" text-anchor="'+side+'">'+t+'</text>',
+
+path=(d,c,w=1,dash='')=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-linejoin="round" stroke-linecap="round" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>',
+
+svg=(box,inside)=>'<svg viewBox="'+box+'" xmlns="http://www.w3.org/2000/svg">'+inside+'</svg>',
+
+pic=(uri,x,y,w,h)=>'<image x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" href="'+uri+'"/>';
+
+function stack(){
+
+ let out='';
+
+ for(let j=3;j>=0;j--){
+
+ let y=67+107*j;
+
+ out+='<g class="tappable" tabindex="0" role="button" aria-label="单看 '+ls[j]+'" onclick="layers('+j+')" onkeydown="if(event.key===\'Enter\')layers('+j+')">';
+
+ out+='<g transform="matrix(1 -0.125 0.51 0.288 39 '+y+')">'+rect(0,12,335,223,'#081c24','#5d8583',5,1.4)+'<rect width="335" height="223" rx="4" class="sheet" stroke="'+cs[j]+'" fill="#173841" stroke-width="2.3"/>'+pic(copper[j],2,2,331,219)+'</g>';
+
+ out+=path('M424 '+(y+2)+' H462 L480 '+(y-12)+' H503',cs[j],1.3)+circle(424,y+2,4,cs[j])+txt(514,y-5,'L'+(j+1),15,cs[j],'start',700)+'<text class="ref" x="551" y="'+(y-4)+'" font-family="Consolas, monospace" font-size="24" font-weight="700" fill="#faf7e9">'+ls[j]+'</text>'+txt(514,y+25,labels[j],17,'#dce6e4','start')+'</g>';
+
+ }
+
+ return svg('0 0 710 480',out)
+
+}
+
+function plate(n){
+
+ const point=[[[4,12.73],[33,7]],[[4,17.81],[16,8],[16,20]],[[4,10.19],[36,7],[36,19]],[[4,15.27],[16,19]]][n];
+
+ let out=rect(0,0,42,28,'#122a30','#a0b9b1',.12,.06)+pic(copper[n],0,0,42,28);
+
+ for(let [x,y] of point)out+=circle(x,y,1.39,'none','#09191f',.21)+circle(x,y,1.39,'none','#ffed93',.115);
+
+ if(n==1||n==2)out+=txt(4,n==1?21:7.85,n==1?'J1.4':'J1.1',1.12,'#102d34','middle',700);
+
+ return svg('-1.4 -1.2 44.8 30.4',out);
+
+}
+
+const screens={"mainFull":[1584,1010,"fig-2967b64b9e7c1754.png"],"menuFull":[1584,1010,"fig-d98f3b536305b9de.png"],"proView":[710,325,"fig-945062ccb050a517.png"],"proPanels":[780,330,"fig-0f34896fad582a9e.png"],"proInspect":[654,410,"fig-203ea67e2815d0db.png"],"fullFront":[1920,1026,"fig-a6031eacf1f2a018.png"],"gOnly":[1920,1026,"fig-b54cb6a92bf34f04.png"],"select":[780,704,"fig-99a31c7a6a9dd3bd.png"],"fullBoard":[1920,1026,"fig-d96525a5ecfc3cd2.png"],"layerA":[430,430,"fig-cdcd5a9bf2499876.png"],"bot":[430,430,"fig-5865dfae24956716.png"],"tree":[963,617,"fig-c65c7ee896445a1d.png"],"two":[963,617,"fig-d29a35880402fbc4.png"],"four":[962,578,"fig-dbc333cecb2fab73.png"],"starter":[1920,1026,"fig-3f8c24ffb014c7a7.png"],"zoneFirst":[742,497,"fig-1922011e187bcb07.png"],"zoneSecond":[742,497,"fig-bdf39e8c899733b8.png"],"pOnly":[1920,1026,"fig-27ca85e4b1f2a4b0.png"],"mgr":[740,308,"fig-9b14f6eab03bcc39.png"],"standalone":[662,630,"fig-4416582203104afa.png"],"drcRun":[660,591,"fig-5d9f359e78f4c755.png"],"drcEnd":[660,591,"fig-a7cc5d68f9c5a6e9.png"],"skipped":[660,591,"fig-7831503f8ed58bb4.png"]}, targets={"window":["mainFull",[0,0,605,228],[[21,4,165,15,2,267,21]]],"file":["mainFull",[0,0,592,230],[[6,27,51,17,1,44,113]]],"setup":["menuFull",[0,165,492,281],[[7,307,128,21,2,181,301]]],"plot":["menuFull",[0,200,494,267],[[5,396,90,20,2,146,425]]],"view":["proView",[6,26,634,272],[[149,32,53,18,1,105,98],[151,123,268,21,2,503,164]]],"panels":["proPanels",[5,23,724,256],[[148,32,56,18,1,100,99],[149,60,276,20,2,101,136],[449,59,79,21,3,602,69],[449,111,79,21,4,580,153]]],"drc":["proInspect",[23,22,603,280],[[243,28,52,16,1,192,84],[246,116,132,22,2,480,122]]],"wire":["fullFront",[0,0,855,219],[[644,51,164,26,1,700,132],[7,53,224,25,2,214,139]]],"mm":["fullFront",[254,0,888,282],[[308,218,37,33,1,422,235],[871,52,221,27,2,934,133]]],"fill":["gOnly",[121,438,473,318],[[309,549,35,33,2,265,562]]],"prop":["select",[0,0,758,620],[[437,272,109,328,1,679,429],[3,32,100,23,2,186,41],[20,251,185,23,3,249,239]]],"coords":["select",[0,7,424,335],[[18,90,234,49,1,277,51],[19,198,184,23,2,265,209]]],"top":["fullFront",[1530,91,386,216],[[1737,151,40,18,3,1828,158]]],"in1":["fullBoard",[1540,87,378,233],[[1737,173,46,16,2,1853,183]]],"in2":["layerA",[49,0,381,229],[[258,109,47,17,2,354,114]]],"bottom":["bot",[49,0,381,229],[[258,131,43,17,1,354,138]]],"gnd":["fullBoard",[1540,87,378,344],[[1737,173,46,16,1,1853,183],[1629,353,29,32,2,1575,378]]],"power":["layerA",[52,0,378,340],[[258,109,47,17,1,356,114],[148,269,30,30,2,96,279]]],"tree":["tree",[0,0,487,264],[[9,41,106,17,3,170,56]]],"two":["two",[0,0,535,308],[[47,85,78,16,1,177,102]]],"four":["four",[144,0,532,427],[[225,11,90,25,2,387,23]]],"confirm":["four",[212,342,748,235],[[754,545,92,26,3,698,542]]],"home":["starter",[351,142,1265,726],[[375,294,684,458,1,759,206],[1134,317,462,333,2,1355,723]]],"pick":["starter",[1040,254,585,491],[[1538,433,55,185,1,1460,523]]],"land":["gOnly",[368,193,674,581],[[457,594,69,77,1,584,646],[823,332,32,33,2,931,308],[824,681,30,33,3,943,723]]],"net":["zoneFirst",[0,0,742,242],[[15,100,105,23,1,73,214],[230,81,134,23,2,398,49],[704,81,24,24,3,662,142]]],"zgnd":["zoneFirst",null,[[335,176,97,57,1,498,202],[336,260,148,22,2,564,274],[336,293,93,55,3,509,332],[535,465,90,26,4,483,470]]],"zpower":["zoneSecond",null,[[15,128,104,22,1,69,218],[230,81,112,24,2,399,58],[335,176,321,174,3,569,397],[535,465,90,26,4,468,476]]],"supply":["pOnly",[355,126,1260,808],[[457,379,70,70,1,581,350],[1390,285,66,71,2,1316,217],[1390,631,66,72,3,1318,759]]],"manager":["mgr",[43,0,645,266],[[84,31,187,24,1,307,39],[103,92,185,23,2,310,190]]],"standalone":["standalone",[0,0,612,210],[[16,51,278,24,1,360,63]]],"drcRun":["drcRun",null,[[13,14,274,21,1,144,138],[349,13,215,22,2,492,129],[454,531,90,25,3,383,544]]],"drcEnd":["drcEnd",[0,0,626,239],[[11,53,63,20,1,45,150],[81,53,101,20,2,136,150],[191,53,116,20,3,257,150],[315,53,102,20,4,410,150]]],"skipped":["skipped",[0,0,561,271],[[316,52,101,21,4,483,74],[30,89,238,114,5,360,144]]]};
+
+// Crop and target coordinates are in the original PNG's pixel space.
+
+function shot(name, box, marks = []) {
+
+  const [iw, ih, uri] = screens[name];
+
+  const view = box || [0, 0, iw, ih];
+
+  const [x0, y0, vw, vh] = view;
+
+  const u = Math.max(vw / 600, vh / 430);
+
+  const red = '#ce241e', white = '#ffffff';
+
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+
+  let frames = '', arrows = '', numbers = '';
+
+  for (const [x, y, w, h, num, cx, cy] of marks) {
+
+    // Stroke the outside of the supplied target, keeping the text area clear.
+
+    const pad = 2 * u;
+
+    const frame = (c, sw) => rect(x - pad, y - pad, w + pad * 2, h + pad * 2,
+
+      'none', c, 3 * u, sw * u);
+
+    frames += frame(white, 3.8) + frame(red, 2.05);
+
+
+
+    // Stop at the nearest edge, including on a diagonal approach to a corner.
+
+    const bx = clamp(cx, x0 + 14 * u, x0 + vw - 14 * u);
+
+    const by = clamp(cy, y0 + 14 * u, y0 + vh - 14 * u);
+
+    const tx = clamp(bx, x - 4.2 * u, x + w + 4.2 * u);
+
+    const ty = clamp(by, y - 4.2 * u, y + h + 4.2 * u);
+
+    const len = Math.hypot(tx - bx, ty - by);
+
+    const r = Math.min(12.7 * u, Math.max(6 * u, len * 0.61));
+
+    if (len > r + 1.2 * u) {
+
+      const dx = (tx - bx) / len, dy = (ty - by) / len;
+
+      const head = Math.min(10.4 * u, (len - r) * 0.84);
+
+      const half = head * 0.52;
+
+      const ax = tx - head * dx, ay = ty - head * dy;
+
+      const stem = 'M' + bx + ' ' + by + 'L' + ax + ' ' + ay;
+
+      const triangle = 'M' + tx + ' ' + ty +
+
+        'L' + (ax - dy * half) + ' ' + (ay + dx * half) +
+
+        'L' + (ax + dy * half) + ' ' + (ay - dx * half) + 'Z';
+
+      const arrowhead = (c, sw) => '<path d="' + triangle + '" fill="' + c +
+
+        '" stroke="' + c + '" stroke-width="' + sw + '" stroke-linejoin="round"/>';
+
+      arrows += path(stem, white, 4.35 * u) + arrowhead(white, 2.25 * u)
+
+        + path(stem, red, 2.35 * u) + arrowhead(red, 0.35 * u);
+
+    }
+
+    const label = String(num).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+
+    const size = r * (String(num).length > 1 ? 1.03 : 1.25);
+
+    numbers += circle(bx, by, r, red, white, 1.8 * u)
+
+      + txt(bx, by + size * 0.35, label, size, white, 'middle', 750);
+
+  }
+
+  const image = pic(uri, 0, 0, iw, ih);
+
+  const overlay = '<g class="marks" pointer-events="none" font-family="Arial, sans-serif">'
+
+    + frames + arrows + numbers + '</g>';
+
+  return svg(view.join(' '), image + overlay).replace('<svg ', '<svg class="shot" overflow="hidden" ');
+
+}
+
+
+
+const ink='#153344',t=(x,y,v,size=21,c=ink,w=500)=>txt(x,y,v,size,c,'start',w);
+
+const snapView=k=>shot(...targets[k]).replace('<svg ','<svg data-snap="'+k+'" ');
+
+function locate(el){
+
+ let [name,box,marks]=targets[document.querySelector('#fig .shot').dataset.snap];
+
+ let content=shot(name,null,marks);
+
+ dialog('对照检查 · 在原图中定位',zoomBox(content)+'<p>先看红框在整个窗口中的位置。点击 1.5× 或 2× 可以滚动查看细节。</p>')
+
+}
+
+function stackUI(i){return snapView(['tree','two','four','confirm'][i+1])}
+
+function menuUI(v){return snapView(v)}
+
+function layerUI(j,zone=false){return snapView(zone?(j===1?'gnd':'power'):['top','in1','in2','bottom'][j])}
+
+function toolUI(v){return snapView(v)}
+
+function propsUI(edit){return snapView(edit?'coords':'prop')}
+
+function netUI(){return snapView('net')}
+
+function zoneCard(power){return snapView(power?'zpower':'zgnd')}
+
+function toggleMarks(button){
+
+ const isDialog=button.closest('dialog');
+
+ let shown=(isDialog||$('fig')).querySelector('.shot').classList.toggle('hideMarks');
+
+ button.textContent=shown?'显示标注':'隐藏标注';button.setAttribute('aria-pressed',String(!shown))
+
+}
+
+const toggleButton=(hidden=false)=>'<button class="markToggle" aria-pressed="'+(!hidden)+'" onclick="toggleMarks(this)">'+(hidden?'显示标注':'隐藏标注')+'</button>'
+
+
+
+
+
+function report(){
+
+ let out=txt(34,52,'03-Reference    /    KiCad 10',18,'#9fd7c5','start',650)+txt(34,99,'从布局到布通',28,'#f2f2e6','start',700);
+
+ const names=['布局','顶层 A','底层 B','接地孔','铺地','铺电源'],values=[12,9,6,4,2,0];
+
+ out+=txt(661,93,'未连接数量',16,'#a7c5bf','end');
+
+ values.forEach((v,i)=>{
+
+ let x=77+i*109;out+=rect(x-25,293-12*v,50,Math.max(3,12*v),i==5?'#9af3c2':'#63b7ae','none',3)+txt(x,283-12*v,v,24,'#ffe7a3','middle',650)+txt(x,323,names[i],17,'#def2ef')
+
+ });
+
+ out+=path('M30 352 H670','#537576',1.2);
+
+ ['规则违规','未连接','原理图差异'].forEach((n,i)=>{out+=txt(63+i*212,403,'0',29,'#96f2c7','start',700)+txt(94+i*212,401,n,18,'#e8f0ec','start')});
+
+ return svg('0 0 700 444',out)
+
+}
+
+
+
+function dialog(title,body){
+
+ $('modalname').textContent=title;$('dialogbody').innerHTML=body;
+
+ let img=$('dialogbody').querySelector('svg.shot');
+
+ if(img){
+
+ let bar=$('dialogbody').querySelector('.magnify');
+
+ if(bar)bar.insertAdjacentHTML('beforeend',toggleButton(img.classList.contains('hideMarks')));
+
+ }
+
+ if(!$('modal').open)$('modal').showModal();
+
+ $('modal').scrollTop=0;
+
+}
+
+function layers(n=1){
+
+ dialog('逐层看成品   /   '+ls[n]+'　'+labels[n],'<div class="switch">'+ls.map((s,k)=>'<button onclick="layers('+k+')" class="'+(k===n?'on':'')+'">L'+(k+1)+'　'+s+'</button>').join('')+'</div>'+zoomBox(plate(n))+'<p>'+details[n]+'</p><div class="call">彩色区域是实际导出的铜，黄色圆圈是教学标记。底面图也从板子正面朝下看。</div>')
+
+}
+
+function help(i=0){
+
+ const h=['恢复面板','毫米 / 栅格','图层 / 眼睛','改层数','填写坐标','铺铜','检查入口'];
+
+ const render=[()=>menuUI('panels'),()=>toolUI('mm'),()=>layerUI(1),()=>stackUI(1),()=>propsUI(true),()=>layerUI(1,true),()=>menuUI('drc')];
+
+ const tips=['勾第 3 行「外观」找回右侧层列表。勾第 1 行「属性」找回左侧坐标栏。','毫米单位在画布左边竖栏靠上，从网格按钮往下数第 4 个。看到 mm 就已经是毫米。点旁边小三角或长按切换单位。上方栅格选 0.5000 mm。','点层名后看最左边的小箭头。眼睛管显示，旁边的色块管颜色。按 H 循环其他层的显示方式。','在 PCB 编辑器左上点「文件 → 电路板配置」。展开第一组，点「物理叠层」。右边表格上方的「铜层」选 4。','先 Esc，再单击元件外框，左栏最上方要显示「封装」。如果你只选到了文字或单个焊盘，请重新选。','右侧先选层，再点画布右边竖栏、橙色圆环下面的蓝色图标。快捷键 Ctrl+Shift+Z。','点「检查 → 设计规则检查」。三类问题都要看。按 B 重新填充后再保存和检查。'];
+
+ dialog('找不到按钮时，看这里','<div class="switch">'+h.map((a,k)=>'<button class="'+(i===k?'on':'')+'" onclick="help('+k+')">'+a+'</button>').join('')+'</div>'+zoomBox(render[i]())+'<p>'+tips[i]+'</p><div class="call">按 Esc 退出当前工具。板子跑出视野时，用 Home 回到板框，用 Ctrl+Home 看所有对象。</div>')
+
+}
+
+
+
+
+
+const mint='#8be6c2', gold='#ffd270', red='#ff826d',blue='#74bdff';
+
+
+
+function stepDiagram(p,i){
+
+ let s='',b=board('layout'),special=(v)=>svg('0 0 700 400',v);
+
+ const stroke=(x,y,w,h,c=gold)=>rect(x,y,w,h,'none',c,.23,.14);
+
+ const add=(v)=>b.replace('</svg>',v+'</svg>');
+
+ const labelAt=(x,y,a,u,v,c=gold)=>{
+
+ let w=Math.max(3.4,[...a].reduce((sum,k)=>sum+(k.charCodeAt(0)>127?.96:.56),0)+1.3);
+
+ return path('M'+u+' '+v+'L'+x+' '+y,c,.08,'0.24 0.15')+circle(x,y,.82,'none',c,.12)+rect(u-w/2,v-.85,w,1.7,c,'none',.36)+txt(u,v+.31,a,.92,'#132d34','middle',700)
+
+ };
+
+ if(p===0)return i===0?stack():plate(i);
+
+ if(p===1)return snapView(['manager','window','home'][i]);
+
+
+
+ if(p===2)return [()=>menuUI('file'),()=>menuUI('setup'),()=>stackUI(-1)][i]();
+
+ if(p===3)return stackUI(i);
+
+ if(p===4)return i===0?toolUI('mm'):layerUI(i===1?1:0);
+
+ if(p===5)return i===0?snapView('pick'):propsUI(i===2);
+
+ if(p===6){
+
+ let g=i===0?['R1','R2']:i===1?['C1','R3']:['C2','R4'];
+
+ for(let ref of g){let [x,y]=geo.parts[ref].at,ldr=i===0,c=x+(ldr?1.5:0);
+
+ s+=stroke(c-(ldr?3.2:1.48),y-2.6,ldr?6.4:2.96,5.2)+txt(c,y+(y<112?-5.65:4.45),x+' , '+y,1.08,gold,'middle',650)}
+
+ return add(s)
+
+ }
+
+ if(p===7&&i===0)return toolUI('wire');
+
+ if(p>=7&&p<=9){
+
+ let mark='',hint='';
+
+ if(p===7){
+
+ mark=i===1?labelAt(104,112.73,'这里按 X',107.9,106.1)+labelAt(118,107.05,'点 C1 上端',117.1,101.4):labelAt(118,107.05,'重新按 X',117.1,101.4)+labelAt(124,107.09,'点上端',124,101.5)+labelAt(133,107,'点左孔',130.5,101.4);
+
+ hint=i===1?'J1 第 2 孔   →   C1 上端':'C1 上端   →   R3 上端   →   R1 左孔';
+
+ }else if(p===8){
+
+ if(i===0){
+
+ mark=labelAt(104,115.27,'按 X',109.4,119.8)+labelAt(116,119,'先停在这里',113,126.6,blue)+path('M115.43 119 H116.57 M116 118.43 V119.57',blue,.09);
+
+ hint='蓝线跟随鼠标，还没有孔'
+
+ }else if(i===1){
+
+ mark=labelAt(116,119,'PgUp 后单击',112.4,126.6,gold)+path('M116.5 119 H117.92',red,.18,'.27 .17')+labelAt(118,119.05,'下一步点这里',121,114.4,red);
+
+ hint='B.Cu   →   过孔   →   F.Cu'
+
+ }else{
+
+ mark=labelAt(118,119.05,'C2 上端',116,126.8)+labelAt(124,119.09,'R4 上端',124,126.8)+labelAt(133,119,'R2 左孔',133,126.8);
+
+ hint='红线接在上焊盘，蓝线只走到过孔'
+
+ }
+
+ }else{
+
+ if(i===0){for(let y of [109,121])mark+=stroke(116.95,y-.74,8.1,1.48)+txt(121,y+2.06,'左边与右边要连通',.84,gold)}
+
+ else if(i===1)mark=labelAt(116,108,'V 后双击',114,101.35)+labelAt(118,108.95,'起点',120,113);
+
+ else mark=labelAt(116,120,'地孔',113.8,126.6)+labelAt(116,119,'信号孔',116.4,114.3,blue);
+
+ hint=['先补两条水平红线','地孔位置约 (116, 108)','信号孔在上，地孔在下'][i]
+
+ }
+
+ const board2=pcbView(''+p+i,'97.5 98.5 47 31');
+
+ const layer=p===8&&i===0?'B.Cu':'F.Cu';
+
+ let hud=rect(99.94,96.4,42.12,2.98,'#24464e','none',.43)+rect(100.42,96.82,5.42,2.1,layer==='B.Cu'?blue:red,'none',.29)+txt(103.14,98.28,layer,1.18,'#132931','middle',750)+txt(106.59,98.31,hint,1.05,mint,'start',650);
+
+ if(p===8&&i===0)hud+=txt(141.46,98.29,'0.60 / 0.30 mm',.97,'white','end',600);
+
+ return board2.replace('97.5 98.5 47 31','97.5 95.9 47 33.6').replace('</svg>',mark+hud+'</svg>')
+
+ }
+
+ if(p===10||p===12){
+
+ let power=p===12;
+
+ if(i===0)return layerUI(power?2:1,true);
+
+ if(power&&i===2)return plate(2);
+
+ if(!power&&i===1)return netUI();
+
+ return zoneCard(power)
+
+ }
+
+ if(p===11)return i===0?board('corners'):i===1?toolUI('fill'):plate(1);
+
+ if(p===13){
+
+ if(i===0)return menuUI('drc');
+
+ if(i===1)return snapView('drcRun');
+
+ return report()
+
+ }
+
+ return i===0?menuUI('view'):i===1?model('front'):stack()
+
+}
+
+
+
+const standard=[
+
+['06','布局完成',12,0,'7 个封装都在板内'],['07','A 路',9,0,'上排 4 个点连通'],['08','B 路',6,1,'蓝线在孔处换成红线'],['09','接地孔',4,3,'两排各一条地线和一个地孔'],['11','铺地',2,3,'只剩 +3V3 未连'],['12','电源层',0,3,'地和电源各占一层'],['13','最终 DRC',0,3,'违规、未连、差异全为 0']];
+
+function standards(n=page){
+
+ let row=standard.filter(e=>+e[0]<=n).pop();
+
+ let body='<p>当前页 '+pad(n)+' · '+steps[n][5]+'</p><table><tr><th>跳转</th><th>完成后</th><th>未连</th><th>过孔</th><th>核对重点</th></tr>'+standard.map(e=>'<tr class="'+(e===row?'current':'')+'"><td><button class="link" onclick="jump('+Number(e[0])+')">'+e[0]+'</button></td><td>'+e[1]+'</td><td>'+e[2]+'</td><td>'+e[3]+'</td><td>'+e[4]+'</td></tr>').join('')+'</table>';
+
+ body+='<p>先在 KiCad 里按 B、Ctrl+S，再到「检查 → 设计规则检查」勾选重填和原理图一致性，运行 DRC。数字按本课顺序统计。第 10 页还在画边界，等第 11 页填完再查。</p><div class="load"><b>核对我的 DRC 报告</b><p>在第 13 页运行 DRC 后，点检查窗口下方的「保存报告」，选刚保存的 .rpt 或 .txt 文件。只在本页读取，不会上传或改动板图。</p><input type="file" id="reportFile" accept=".txt,.rpt" aria-label="选择 DRC 文本报告"><div id="verdict" role="status"></div></div>';
+
+ body+='<details><summary>怎么看出 B 路、地线和贴片焊盘有问题？</summary>'+zoomBox(mistakeVector())+'<p>蓝线只从焊盘下经过就没接通。两个下焊盘间缺红线，地也没接齐。左图橙圈中单个焊盘转了 90°，先检查左边属性写的是封装还是焊盘。</p></details>';
+
+ dialog('验收标准与常见错例',body);
+
+ $('modal').scrollTop=0;
+
+ $('reportFile').onchange=async e=>{
+
+  const el=$('verdict'),f=e.target.files[0];if(!f)return;
+
+  if(f.size>4000000){el.textContent='报告过大，请只选本练习的 DRC 文本。';return}
+
+  try{el.innerHTML=checkText(await f.text(),row,n)}catch{el.textContent='读取失败。请在 KiCad 中重新保存 DRC 文本报告。'}
+
+ }
+
+}
+
+function checkText(raw,row,n){
+
+ if(!/Drc report for [^\n]*LightLab4\.kicad_pcb/i.test(raw))return '请选 LightLab4.kicad_pcb 的 DRC 文本报告，不能直接选择 PCB 文件或原理图报告。';
+
+ const nums=['DRC violations','unconnected pads','Footprint errors'].map(t=>raw.match(new RegExp('Found (\\d+) '+t,'i'))?.[1]);
+
+ if(nums.some(v=>v==null)||!/End of Report/i.test(raw))return '缺少报告内容。请在第 13 页勾选一致性检查，重新运行并保存完整报告。';
+
+ let [d,u,x]=nums.map(Number);
+
+ const goLink=(q,s)=>'<br><button class="link" onclick="jump('+q+')">'+pad(q)+' 页</button>　'+s;
+
+ let ret='<b>报告结果　未连 '+u+'　违规 '+d+'　差异 '+x+'</b><br>';
+
+ const stamp=raw.match(/Created on (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)/);
+
+ if(stamp)ret+=stamp[1].replace('T',' ')+' 生成，请确认是刚保存的版本。<br>';
+
+ if(row&&n<=13)ret+='本阶段未连目标 '+row[2]+'，报告'+(u===row[2]?'与目标一致。':u<row[2]?'更少，可能已做到后面。':'多 '+(u-row[2])+' 处。');
+
+ if(x)ret+=goLink(13,'核对原理图差异，先确认两份文件来自同一个目录。');
+
+ if(/lib_footprint_mismatch/.test(raw))ret+=goLink(6,'封装与库不一致。检查 C1、C2、R3、R4 是否单独转过某块焊盘。');
+
+ if(/isolated_copper|<no net>/.test(raw))ret+=goLink(12,'存在孤立铜或无网络区域。只勾一个内层，同时确认网络名称。');
+
+ if(/track_dangling/.test(raw))ret+=goLink(13,'有悬空线头，双击对应 DRC 项定位。');
+
+ if(/via_dangling/.test(raw))ret+=goLink(11,'核对地过孔。铺地之前可以暂时悬空，重铺后要消失。');
+
+ let un=raw.split(/Found \d+ unconnected pads/i)[1]||'';
+
+ if(n>=7&&un.includes('/LIGHT_A'))ret+=goLink(7,'上排仍有未连。看 J1 第 2 孔到 R1 左孔。');
+
+ if(n>=8&&un.includes('/LIGHT_B'))ret+=goLink(8,'下排仍有未连。检查信号过孔，以及 C2、R4 上端有没有顶层红线。');
+
+ if(n>=9&&un.includes('[GND]')&&(n>=11||u>4))ret+=goLink(9,'对照两排下端的短线和两个地孔，随后核对第 11 页地层。');
+
+ if(n>=12&&un.includes('[+3V3]'))ret+=goLink(12,'电源仍有未连。确认 In2.Cu 的网络是 +3V3。');
+
+ if(!d&&!u&&!x)ret+='<br>这份报告的三项均为 0。还应核对层、过孔和接点是否符合本课要求。';
+
+ else if(d||x||n>=12&&u)ret+=goLink(13,'回到 KiCad 双击对应项定位。');
+
+ return ret+'<br><small>只核对报告内列出的项目。请核对版本、过孔数量和忽略的规则。</small>'
+
+}
+
+
+
+
+
+function missingBox(){
+
+ dialog('只需了解 · 为什么只有一个复选框？',zoomBox(snapView('standalone'))+'<p>上图是直接打开 .kicad_pcb 时的窗口。即使有「原理图一致性」标签，也不能据此判断已执行核对。</p><p>先保存当前练习，关闭单独打开的 PCB 编辑器。回到同一份工程目录，双击 LightLab4.kicad_pro，在工程树双击 LightLab4.kicad_pcb。重新打开设计规则检查，确认顶部出现两个复选框。</p><button class="mini" onclick="jump(1)">看第 01 页工程树</button>　<a target="_blank" rel="noopener" href="https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html#design_rule_checking">KiCad 10 检查说明</a>')
+
+}
+
+function showUnder(){
+
+ let raw='<div class="call">'+(page===0?'点顶部三个步骤切换图片，按「下一步」依次看完。在线阅读无需下载。在 KiCad 里跟画时再下载练习包。':hints2[page])+'</div>';
+
+ if(page===0)raw+='<button class="mini" onclick="go(1)">开始跟练，打开工程</button>　<button class="link" onclick="go(4)">用 01 练习，直接认图层 →</button>';
+
+ if(page===1){
+
+ raw+='<a class="mini" href="LightLab4-KiCad10.zip" download>下载练习包（ZIP）</a>　<a class="mini" href="schematic.pdf" target="_blank" rel="noopener">查看原理图</a><table><tr><th>目录</th><th>可从哪里开始</th></tr>'+['00-SetLayers|两层，亲手加内层','01-Start|已设四层，自己布局','02-Placed|已摆好，直接走线','03-Reference|已布通，逐层核对答案'].map((s,i)=>'<tr><td>'+s.split('|')[0]+'</td><td><button class="link" onclick="go('+[2,4,7,13][i]+')">'+s.split('|')[1]+'</button></td></tr>').join('')+'</table>';
+
+ $('under').innerHTML=raw;return;
+
+ }
+
+ if(page===6)raw+='<table><tr><th>位号</th><th>位置 X</th><th>位置 Y</th><th>方向</th><th>所在位置</th></tr>'+['J1','R1','R2','C1','R3','C2','R4'].map((ref,i)=>{let p=geo.parts[ref];return '<tr><td>'+ref+'</td><td>'+p.at[0]+'</td><td>'+p.at[1]+'</td><td>'+p.angle+'°</td><td>'+['左侧排针','右上','右下','上排左','上排右','下排左','下排右'][i]+'</td></tr>'}).join('')+'</table>';
+
+ if(page===10||page===12)raw+='<table><tr><th>层复选框</th><th>网络名称</th><th>要接到哪里</th></tr><tr><td>In1.Cu</td><td>GND</td><td>J1.4 和两个地过孔</td></tr><tr><td>In2.Cu</td><td>+3V3</td><td>J1.1、R1.2、R2.2</td></tr></table>';
+
+ if(page===13)raw+='<button class="mini" onclick="missingBox()">看不到第二个勾选框？</button>　';
+
+ if(page===13)raw+='<button class="mini" onclick="standards()">选择我的 DRC 报告</button>';
+
+ if(page===6)raw+='<button class="mini" onclick="dialog(&quot;填写坐标&quot;,zoomBox(propsUI(true)))">按需查看 · 属性栏位置</button>';
+
+ if([8,9].includes(page))raw+='<button class="mini" onclick="compareMistakes()">对照常见错例</button>　';
+
+ if(page===2||page===3)raw+='<button class="mini" onclick="go(4)">已有四层，跳到 04 页 →</button>';
+
+ if(page===8)raw+='<button class="mini" onclick="whereBottom()">B.Cu 在哪？</button>　';
+
+ if(page===7||page===8||page===9)raw+='<button class="mini" onclick="checkWiring()">看本页完成图</button>　<button class="link" onclick="standards()">对照未连数量</button>';
+
+ if(page===10||page===12)raw+='<button class="mini" onclick="dialog(&quot;沿四角闭合&quot;,board(&quot;corners&quot;))">查看四角顺序</button>';
+
+ if(page===14)raw+='<button class="mini" onclick="dialog(&quot;背面&quot;,model(&quot;back&quot;))">看背面</button>　<button class="mini" onclick="dialog(&quot;文件 → 绘制&quot;,zoomBox(menuUI(&quot;plot&quot;)))">文件输出入口</button>　';
+
+ if(page===14)raw+='<p>本教程使用 AI 辅助整理。界面截图、板图与三维渲染来自 LightLab4 练习工程。</p><a href="https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html#physical_stackup" target="_blank" rel="noopener">KiCad 10 物理叠层手册</a>　<a href="DRC.txt" target="_blank" rel="noopener">参考板 DRC</a>　<a href="ERC.txt" target="_blank" rel="noopener">原理图 ERC</a>';
+
+ $('under').innerHTML=raw;
+
+}
+
+function jump(n){$('modal').close();go(n)}
+
+function pcbView(name,box,over=''){
+
+ return svg(box,rect(90,90,110,60,'#101d2b')+pic(plots[name],0,0,297.0022,210.0072)+over)
+
+}
+
+function board(k){
+
+ if(k==='start')return pcbView('start','97 93 81 44',txt(121,115,'42 × 28 mm',2.3,'#ffefbf')+txt(161,131,'7 个封装在右侧',2,'#ffefbf'));
+
+ if(k==='corners'){
+
+ let a=path('M100 100H142V128H100Z','#ffda7b',.19,'.5 .28');
+
+ [[100,100],[142,100],[142,128],[100,128]].forEach(([x,y],i)=>{a+=circle(x,y,.94,'#ffdc78')+txt(x,y+.35,i+1,1.16,'#142d39','middle',750)+txt(x+(x===100?1.36:-1.36),y+(y===100?-.42:1.22),'('+x+', '+y+')',1.02,'#fff3cc',x===100?'start':'end')});
+
+ return pcbView('92','98 97.6 46 33',a+txt(124,114.6,'① → ② → ③ → ④ → ①',1.35,'#ffdc78'))
+
+ }
+
+ return pcbView('place','98.5 99 45 30')
+
+}
+
+function model(side='front',list=[]){
+
+ let a=pic(src[side][2],0,0,740,498.7);
+
+ if(side==='angle'){
+
+ for(let [x,y,u,v,name] of [[128,151,99,49,'J1  排针'],[346,177,370,55,'C1 / R3  上排'],[311,320,256,444,'C2 / R4  下排'],[576,177,633,87,'R1  光敏电阻'],[577,314,652,395,'R2  光敏电阻']]){
+
+ a+=path('M'+x+' '+y+' L'+u+' '+v,'#ffe78b',2.4)+circle(x,y,4,'#ffdf81','#191c26',1.3)+rect(u-78,v-18,156,36,'#ffe18c','none',6)+txt(u,v+7,name,19,'#122532','middle',700)
+
+ }
+
+ }
+
+ for(let ref of list){
+
+ const [x,y,w,h,tx,ty]=({J1:[100,169,54,166,260,259],R1:[517,108,91,88,648,36],R2:[517,278,91,88,648,465],C1:[309,139,36,54,269,31],R3:[395,139,36,54,445,31],C2:[309,310,36,54,266,464],R4:[395,310,36,54,440,464]})[ref];
+
+ let [xx,yy]=geo.parts[ref].at,ax=Math.min(x+w,Math.max(x,tx)),ay=Math.min(y+h,Math.max(y,ty));
+
+ a+=rect(x,y,w,h,'none','#10202b',7,6)+rect(x,y,w,h,'none','#ffe186',7,3)+path('M'+ax+' '+ay+' L'+tx+' '+ty,'#ffe186',2.7)+rect(tx-78,ty-19,156,38,'#ffe186','none',6)+txt(tx,ty+7,ref+'  '+xx+', '+yy,18,'#102831','middle',750);
+
+ }
+
+ return svg(side==='tilt'?'0 -14 740 530':'0 0 740 499',a)
+
+}
+
+function focused(i){return [['R1','R2'],['C1','R3'],['C2','R4']][i]}
+
+function mistakeVector(){
+
+ let out='';
+
+ for(let j=0;j<2;j++){
+
+ let x=j*400,c=j?'#92e6c0':'#ffc082';
+
+ out+=rect(x,0,398,280,'#101d2b')+t(x+16,30,j?'参考板 · 换层后走顶层':'练习错例 · 一直走底层',20,c,700);
+
+ let tag2=circle(116,119,.54,'none',c,.08)+rect(118.85,120.55,4.3,.9,'none',c,.13,.07);
+
+ if(!j)tag2+=circle(118,119.05,1,'none',c,.09);
+
+ out+=pcbView(j?'92':'err','114.2 115.55 12.6 6.6',tag2).replace('<svg ','<svg x="'+(x+6)+'" y="43" width="386" height="181" ')+t(x+13,249,j?'小孔换层，红线接两个上焊盘':'缺信号孔，蓝线从上焊盘下经过',17,c,650)+t(x+13,272,j?'下焊盘之间也有一段红线':'下焊盘间缺线，C2 上焊盘转了 90°',17,c);
+
+ }
+
+ return svg('0 0 800 282',out)
+
+}
+
+function compareMistakes(){
+
+ dialog('对照检查 · 下排 C2 和 R4 的局部放大',zoomBox(mistakeVector())+'<p>左侧为典型漏接示例，右侧为 03-Reference 同一位置。核对自己的结果请加载最新 DRC 报告。</p><p>先看上排信号线。蓝线到小过孔后，红线才接到两块贴片的上端。再看下面两个接地焊盘，它们之间应有顶层红线。最后对照同一封装内两块焊盘的朝向。</p>')
+
+}
+
+const kinds=['lll','aaa','aaa','aaa','aaa','aaa','aaa','aaa','aaa','aaa','aaa','aac','aac','aac','acc'];
+
+function badge(p,i){
+
+ let code=kinds[p][i];return '<em class="kind '+code+'">'+({l:'只需了解',a:'动手操作',c:'对照检查'})[code]+'</em>'
+
+}
+
+let viewMode=0;
+
+function showFig(v){
+
+ viewMode=v;
+
+ let p=page,i=choice,sub=steps[p][4][i],views=[],val,origin='KiCad 10 实机截图 · 红框为操作位置';
+
+ if(p===0&&i===0){
+
+ views=['四层分解','装配斜视'];val=v?model('angle'):stack();origin=v?'KiCad 3D 渲染 · 布局板':'分层示意 · 点铜层可放大';
+
+ }else if(p===6){
+
+ views=['3D 标注','PCB 标注','PCB 原图','斜视'];val=[()=>model('placed',focused(i)),()=>stepDiagram(p,i),()=>board('layout'),()=>model('angle')][v]();
+
+ origin=v===3?'KiCad 3D 渲染 · 布局板':v?'KiCad 导出 · 布局完成图':'KiCad 3D 渲染 · 布局板';
+
+ }else if(p===5&&i!==1){
+
+ views=[i?'属性截图':'定位 J1','3D 正面'];val=v?model('front',['J1']):stepDiagram(p,i);
+
+ origin=v?'KiCad 3D 渲染 · 完成板正面':i?'KiCad 10 截图 · 属性栏':'KiCad 10 截图 · 起步板';
+
+ }else if(p>=7&&p<=9&&(p!==7||i)){
+
+ views=['走线标注','PCB 原图','3D 正面'];val=v===2?model('front'):v===1?pcbView(''+p+i,'98.5 99 45 30'):stepDiagram(p,i);
+
+ origin=v===2?'KiCad 3D 渲染 · 完成板正面':'KiCad 导出 · 分步走线';
+
+ }else if(p===14&&i===1){
+
+ views=['正面标注','正面原图','背面原图','斜视'];val=model(v===3?'tilt':v===2?'back':'front',v===0?['J1','R1','R2']:[]);
+
+ origin='KiCad 3D 渲染 · 完成板';
+
+ }else{
+
+ val=stepDiagram(p,i);
+
+ if(p===0||p===14&&i===2)origin=(p===0?i===0:true)?'四层结构示意 · 可点选':'KiCad 导出 · 内层铜面';
+
+ if(p===1)origin=['KiCad 10 截图 · 工程管理器','KiCad 10 截图 · 窗口左上角','KiCad 10 截图 · 全部封装'][i];
+
+ if(p===11&&i===0)origin='KiCad 导出 · 四角标注';
+
+ if((p===11||p===12)&&i===2){
+
+ views=['单层截图','铜层原图'];val=v?plate(p===11?1:2):snapView(p===11?'land':'supply');origin=v?'KiCad 导出 · 内层铜面':'KiCad 10 截图 · H 单层显示'
+
+ }
+
+ if(p===10&&i===2||p===12&&i===1)origin='KiCad 10 截图 · 参考板覆铜区属性';
+
+ if(p===13&&i===2){
+
+ views=['DRC 截图','忽略的测试','未连趋势'];val=v===2?report():snapView(v?'skipped':'drcEnd');origin=v===2?'参考工程 · 分步检查结果':'KiCad 10 截图 · 参考板检查结果';
+
+ }
+
+ if(p===1&&i===2)origin='KiCad 10 截图 · 显示全部对象';
+
+ }
+
+ const pane=$('fig');
+ pane.dataset.state='loading';pane.innerHTML=val;
+ const pic=pane.firstElementChild;
+ const all=Array.from(pane.querySelectorAll('image'),el=>el.href.baseVal);
+ function done(state){
+  if(pic!==pane.firstElementChild)return;
+  pane.dataset.state=state;
+  if(state==='error'){
+   const retry=document.createElement('button');retry.textContent='图未加载，点此重试';retry.className='failedImg';retry.onclick=()=>showFig(v);pane.append(retry)
+  }
+ }
+ Promise.all(all.map(src=>{const img=new Image();img.src=src;return img.decode()})).then(()=>requestAnimationFrame(()=>done('ok')),()=>done('error'));
+
+ $('views').innerHTML='<span>'+origin+'</span><div>'+views.map((n,k)=>'<button aria-pressed="'+(k===v)+'" onclick="showFig('+k+')">'+n+'</button>').join('')+'</div>';
+
+ const shotEl=$('fig').querySelector('.shot');
+
+ if(shotEl){
+
+  let [name,box]=targets[shotEl.dataset.snap];
+
+  const canLocate=box&&['fullBoard','fullFront','mainFull','menuFull','tree','four','two','starter','gOnly','pOnly','zoneFirst','drcEnd','skipped','proFile','prohead','select'].includes(name);
+
+  $('views').lastElementChild.insertAdjacentHTML('beforeend', (canLocate?'<button class="locationBtn" onclick="locate(this)">看全图</button>':'')+toggleButton());
+
+ }
+
+ $('cap').innerHTML='<b>应看到</b>　'+(p===0&&i===0&&v?'排针在左，贴片在中间，两只光敏电阻在右。点「四层分解」看板内的铜层。':p===6&&v===0&&i?'先对照元件位置。切到「PCB 标注」，检查每只元件的两块焊盘是否都横着放。':v===2&&p>=7&&p<=9?'成品的阻焊层会遮住部分铜线。核对走线时请切回「走线标注」。':p===5&&v?'J1 的四针在左，方焊盘对应上端的 3V3。':p===14&&i===1&&v===2?'从背面看焊点，检查四个排针孔和两组双孔。':sub[3]);
+
+}
+
+function zoomBox(content){
+
+ return '<div class="magnify">'+[1,1.5,2,3].map((z,i)=>'<button onclick="scaleFig(this,'+z+')" aria-pressed="'+(i===0)+'">'+(i===0?'适合窗口':z+'×')+'</button>').join('')+'<span>放大后可滚动查看</span></div><div class="zoomed scroll"><div>'+content+'</div></div>'
+
+}
+
+function scaleFig(el,z){
+
+ let box=el.parentElement.nextElementSibling;
+
+ el.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===el));
+
+ box.firstElementChild.style.width=(100*z)+'%';box.scrollTo(0,0)
+
+}
+
+function enlarge(){
+
+ dialog(pad(page)+' · '+steps[page][4][choice][0],zoomBox($('fig').innerHTML)+'<p>'+badge(page,choice)+key(steps[page][4][choice][1])+'</p><div class="result">'+$('cap').innerHTML+'</div>')
+
+}
+
+
+
+const checkTargets=['4 层','7 个封装','配置窗口','铜层 4','F.Cu','J1 朝上','未连 12','未连 9','未连 6','未连 4','仅 In1.Cu','未连 2','未连 0','三项为 0','复核 4 层'];
+
+const hints2=['点击铜层可单独查看。用左右键翻页，数字 1、2、3 切换本页操作。','点下表右侧的文字，跳到相应起点。','另一种入口是左上工具栏的绿色齿轮。','只改铜层数量。红框表示这一步要点的位置。','眼睛管显示，小箭头指向当前工作层。','定位点在 J1 的方形焊盘。','先用 3D 看位置，再切到「PCB 标注」看焊盘。坐标单位为 mm，双孔件以左孔为准，贴片以中心为准。','起点只按 X，到达目标焊盘再单击。','过孔连接不同铜层。蓝线从焊盘正下方经过，仍有一层绝缘材料隔着。','小孔走信号，大孔接地。看 KiCad 最下方的 X、Y 绝对坐标，别看 dx、dy。','红框圈出要核对的字段。第 3 步用参考板的实际属性作对照。','画的是填充区边界，原有 Edge.Cuts 板框保持不动。','只要两块独立区域。第 2 层给地，第 3 层给电源。','截图来自完成版副本。点「未连趋势」查看各阶段数量。若第二个勾选框缺失，点下面的按钮。点「怎么验收」核对自己的 DRC 报告。','练习使用低压光照板。成品图用于对照，未做实物验证。'];
+
+function choose(i,top=true){
+
+ choice=i;mode=i;
+
+ let st=steps[page],sub=st[4][i];
+
+ $('controls').innerHTML=st[4].map((e,k)=>'<button aria-pressed="'+(i===k)+'" class="'+(i===k?'on':'')+'" onclick="choose('+k+')">'+(k+1)+'　'+e[2]+'</button>').join('');
+
+ showFig(0);
+
+ 
+
+ $('text').innerHTML='<div class="miniTitle">本页三步</div>'+st[4].map(([h,desc],k)=>'<button class="item inter '+(k===i?'sel':'')+'" aria-pressed="'+(k===i)+'" onclick="choose('+k+')"><i>'+(k+1)+'</i><span><b>'+h+'</b></span></button>').join('')+'<div class="result"><strong>本页做完后核对</strong>'+key(st[5])+'</div><details class="support"><summary>按需查看 · 卡住了怎么办？</summary>'+key(st[6])+'</details>';
+
+ $('prev').disabled=page===0&&i===0;$('prev').textContent=i?'上一步':'上一页';
+
+ $('next').textContent=i<2?'下一步':page===14?'回到总览':'下一页　'+steps[page+1][0]+'';
+
+ $('foot').innerHTML='<strong>'+pad(page)+' 页 · '+(i+1)+'/3</strong>　<span class="keyhint">↑ ↓ 切步骤　→ 翻页</span>';
+
+ $('now').innerHTML='<div class="prompt"><span class="count">'+String(page*3+i+1).padStart(2,'0')+' / 45</span>'+badge(page,i)+'<strong>'+sub[0]+'</strong></div><div class="move">'+key(sub[1])+(page===1&&i===0?' <a download href="LightLab4-KiCad10.zip">下载练习包</a>':'')+'</div>';
+ $('now').style.setProperty('--done',((page*3+i+1)/45*100)+'%');
+ document.querySelectorAll('#nav button').forEach((v,j)=>{if(j===page)v.setAttribute('aria-current','step');else v.removeAttribute('aria-current')});
+
+ if(top)window.scrollTo(0,0);
+
+ try{history.replaceState(null,'','#'+page+'-'+(i+1));localStorage.setItem('lightlab.v2',page+','+i)}catch(e){}
+
+}
+
+function go(n,k=0){
+
+ page=Math.max(0,Math.min(14,Number.isInteger(n)?n:0));let s=steps[page];
+
+ document.querySelectorAll('nav button').forEach((a,i)=>{a.classList.toggle('on',page===i);if(i!==page&&document.activeElement===a)a.blur()});
+
+ const nav=$('nav'),selected=nav.querySelector('.on');
+
+ if(selected.offsetTop+selected.clientHeight>nav.scrollTop+nav.clientHeight||selected.offsetTop<nav.scrollTop)nav.scrollTop=Math.max(0,selected.offsetTop-nav.clientHeight/2);
+
+ $('sections').value=page;
+
+ $('kicker').innerHTML='<b>'+pad(page)+'　/　</b>'+s[2];$('h1').textContent=s[1];
+
+ showUnder();choose(k>=0&&k<3?k:0)
+
+}
+
+function advance(dir){
+
+ let step=page*3+choice+dir;step=step>44?0:Math.max(0,step);go(Math.floor(step/3),step%3)
+
+}
+
+$('nav').innerHTML='<div class="navtop">练习目录 <span>00 – 14</span></div>'+steps.map((a,i)=>'<button onclick="go('+i+')"><span>'+pad(i)+'</span>'+a[0]+'</button>').join('')+'<a href="https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html#placing_vias" target="_blank" rel="noopener">KiCad 10 手册</a>';
+
+$('sections').innerHTML=steps.map((a,i)=>'<option value="'+i+'">'+pad(i)+'　'+a[0]+'</option>').join('');$('sections').onchange=e=>{go(+e.target.value);e.target.blur()};
+
+$('prev').onclick=()=>advance(-1);$('next').onclick=()=>advance(1);
+
+document.addEventListener('keydown',e=>{if($('modal').open||['SELECT','INPUT'].includes(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey)return;
+
+ let k=e.key;if(!['ArrowDown','ArrowUp','ArrowRight','ArrowLeft','1','2','3'].includes(k))return;
+
+ e.preventDefault();if(k==='ArrowLeft'||k==='ArrowRight')go(page+(k==='ArrowLeft'?-1:1));else if(k==='ArrowDown'||k==='ArrowUp')advance(k==='ArrowDown'?1:-1);else choose(+k-1)
+
+});
+
+$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').close()};
+
+let start=[0,0];try{const m=location.hash.match(/^#(\d{1,2})(?:-([123]))?$/);if(m)start=[+m[1],+(m[2]||1)-1];else start=(localStorage.getItem('lightlab.v2')||'0,0').split(',').map(Number)}catch(e){}
+
+go(...start);
+window.addEventListener('hashchange',()=>{let m=location.hash.match(/^#(\d{1,2})(?:-([123]))?$/);if(m)go(+m[1],+(m[2]||1)-1)});
+
+
+
+
+
+
+function whereBottom(){dialog('先选底层 B.Cu，起线后再用 PgUp',zoomBox(layerUI(3))+'<p>在右侧「外观 → 层」点红框里的 B.Cu 文字。小箭头应移到第 4 行。鼠标放回画布，也可在开始走线前按 PgDn。</p>')}
+
+ function checkWiring(){dialog('本页完成图 · '+steps[page][0],zoomBox(stepDiagram(page,2))+'<p>'+steps[page][5]+'</p>')}
+
+</script></body></html>
+
